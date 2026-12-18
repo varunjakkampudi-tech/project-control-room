@@ -45,3 +45,25 @@ h1{font-size:27px;letter-spacing:-.03em;margin:0;color:var(--navy)}.page-head p{
 @media(max-width:620px){.overall-stat{grid-column:1/-1}.overall-line{gap:12px}.bar.big{min-width:120px}}
 .change{white-space:nowrap}
 @media(max-width:900px){.bar.big b{display:none}}
+.compact-row{display:none}
+@media(max-width:620px){
+ body{background:#fff}.sidebar{padding:14px 16px 8px;border-bottom:0}.sidebar nav,.brand small{display:none}.brand strong{font-size:19px}
+ .main{padding:8px 16px 84px}.page-head p{display:none}h1{font-size:0}.page-head{margin-bottom:10px}
+ .head-actions{width:100%}.head-actions .pill-btn,.head-actions .primary-btn,.head-actions .icon-btn{display:none}
+ .date-pill{order:-1;border:0;padding:0;background:transparent}.search{order:2;min-width:100%}
+ .stats{border:0;box-shadow:none;padding:8px 0}.stats .stat{display:none}.stats .overall-stat{display:flex}
+ .toolbar{flex-direction:column;align-items:stretch}.filters{flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px}.filter{white-space:nowrap}.sort{display:none}
+ .grid{gap:0;border-top:1px solid var(--line)}
+ .project{border:0;border-bottom:1px solid var(--line);border-radius:0;box-shadow:none;padding:15px 2px;gap:0}
+ .compact-row{display:flex;align-items:flex-start;gap:13px}
+ .compact-dot{width:15px;height:15px;border-radius:50%;margin-top:5px;flex:none}
+ .compact-main{flex:1;min-width:0}.compact-main strong{font-size:16px;display:block}.compact-main small{color:var(--muted);display:block;margin:2px 0 9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .compact-score{text-align:right}.compact-score strong{font-size:24px;letter-spacing:-.03em;display:block;line-height:1}.compact-score small{color:var(--muted)}
+ .compact-chevron{color:var(--faint);font-size:22px;line-height:1.2}
+ .card-detail{display:none;margin-top:13px}
+ .project.open .card-detail{display:flex;flex-direction:column;gap:10px}
+ .footer{padding-bottom:8px}
+}
+.bottom-nav{display:none}
+@media(max-width:620px){.bottom-nav{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.97);border-top:1px solid var(--line);padding:9px 8px calc(9px + env(safe-area-inset-bottom));z-index:20;text-align:center}
+.bottom-nav a{text-decoration:none;color:var(--muted);font-size:12px;font-weight:600}.bottom-nav a.active{color:var(--indigo)}.bottom-nav span{display:block;font-size:19px;line-height:1.1}}
