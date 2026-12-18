@@ -16,7 +16,7 @@
       "icon": "O",
       "color": "#1e2a9e",
       "updated": "Updated today",
-      "liveLabel": "Not live yet",
+      "liveLabel": "Preview pending",
       "domainShort": "oraone.in",
       "daily": false
     },
@@ -35,7 +35,7 @@
       "icon": "C",
       "color": "#bcd6f7",
       "updated": "Updated today",
-      "liveLabel": "Not live yet",
+      "liveLabel": "Preview pending",
       "domainShort": "careerscope.tech",
       "daily": false
     },
@@ -54,7 +54,7 @@
       "icon": "⚒",
       "color": "#f97316",
       "updated": "Updated today",
-      "liveLabel": "Not live yet",
+      "liveLabel": "Preview pending",
       "domainShort": "Not purchased",
       "daily": false
     },
@@ -73,7 +73,7 @@
       "icon": "◉",
       "color": "#7c3aed",
       "updated": "Updated today",
-      "liveLabel": "Not live yet",
+      "liveLabel": "Preview pending",
       "domainShort": "lensmate.tech",
       "daily": false
     },
@@ -92,7 +92,7 @@
       "icon": "T",
       "color": "#0e9384",
       "updated": "Updated today",
-      "liveLabel": "Live",
+      "liveLabel": "Preview live",
       "domainShort": "GitHub Pages",
       "daily": false
     },
@@ -111,7 +111,7 @@
       "icon": "W",
       "color": "#12805c",
       "updated": "Updated today",
-      "liveLabel": "Live",
+      "liveLabel": "Preview live",
       "domainShort": "Buy after approval",
       "daily": false
     },
@@ -173,5 +173,5 @@
       "daily": true
     }
   ],
-  "updated_at_ist": "2026-12-19 00:10 IST"
+  "updated_at_ist": "2026-12-19 00:48 IST"
 }
