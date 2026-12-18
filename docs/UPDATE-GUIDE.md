@@ -39,3 +39,10 @@ loading states, lazy loading where it helps, smooth purposeful animations,
 designed error/empty pages, and perfect logo/icon treatment. Check every
 route/view at desktop, tablet and mobile for broken, clipped, overflowing or
 unsmooth UI and fix before reporting progress.
+
+## Preview vs production hosting
+
+Frontend previews use GitHub Pages live links where available and are labelled
+"Preview live" (not production). Backend/full deployment moves to VPS only
+once all projects are 100% deployment-ready; after VPS deployment, frontend
+and backend move to the VPS and repositories are made private.
