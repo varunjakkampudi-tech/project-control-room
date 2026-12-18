@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Project Control Room</title>
+<title>Control Room — Project Overview</title>
 <meta name="description" content="One place to track every project's progress, links, domain status, pending items and local test packs.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%23635bff%27/%3E%3Cpath d=%27M16 24h32M16 40h32%27 stroke=%27white%27 stroke-width=%277%27 stroke-linecap=%27round%27/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%234f46e5%27/%3E%3Cpath d=%27M18 18h12v12H18zM34 18h12v12H34zM18 34h12v12H18zM34 34h12v12H34z%27 fill=%27white%27/%3E%3C/svg%3E">
 <meta property="og:title" content="Project Control Room">
 <meta property="og:description" content="Every project: progress, links, domain status, pending items and local test packs.">
 <meta property="og:type" content="website">
@@ -13,50 +13,80 @@
 <link rel="stylesheet" href="assets/styles.css">
 </head>
 <body>
-<header class="topbar">
-  <div class="wrap topbar-inner">
-    <div class="brand"><span class="mark" aria-hidden="true"></span> Project Control Room</div>
-    <div class="clock" aria-label="Current time in India">
-      <span id="clock-date">—</span>
-      <strong id="clock-time">--:--:-- IST</strong>
+<div class="shell">
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span><strong>Control Room</strong><small>Personal OS</small></span>
     </div>
-  </div>
-</header>
+    <nav aria-label="Primary">
+      <a class="nav-item active" href="#"><span aria-hidden="true">▦</span> Overview</a>
+      <a class="nav-item" href="#projects"><span aria-hidden="true">▱</span> Projects <em>9</em></a>
+      <a class="nav-item" href="#pending"><span aria-hidden="true">☑</span> Tasks</a>
+      <a class="nav-item" href="#projects"><span aria-hidden="true">➤</span> Deployments</a>
+      <a class="nav-item" href="#projects"><span aria-hidden="true">◎</span> Domains</a>
+      <a class="nav-item" href="#documents"><span aria-hidden="true">▤</span> Documents</a>
+      <a class="nav-item" href="#activity"><span aria-hidden="true">⌁</span> Activity</a>
+      <a class="nav-item" href="#documents"><span aria-hidden="true">⚙</span> Settings</a>
+    </nav>
+    <div class="side-spacer"></div>
+    <p class="workspace-label">Workspace</p>
+    <div class="workspace-row"><span class="avatar">P</span><span>Projects — Dev</span><span aria-hidden="true">›</span></div>
+    <div class="side-card" id="documents">
+      <strong>Test packs</strong>
+      <p>Env templates are generated per project. Key names only — never real secrets.</p>
+      <a href="#projects">View all →</a>
+    </div>
+    <div class="owner-row"><span class="avatar owner">O</span><span><strong>Owner</strong><small>Full-stack · IST</small></span><span aria-hidden="true">···</span></div>
+  </aside>
 
-<main class="wrap">
-  <section class="hero">
-    <div>
-      <h1>All projects, one clear view.</h1>
-      <p class="sub">Progress, repository and live links, domain status, what is pending from the owner, and a downloadable local test pack for every project. 100% means ready for deployment.</p>
-      <p class="updated">Last updated: <strong id="updated-at">—</strong></p>
-    </div>
-    <div class="overall card">
-      <div class="overall-label">Overall progress</div>
-      <div class="overall-value" id="overall-value">—</div>
-      <div class="bar" role="progressbar" aria-label="Overall progress" aria-valuemin="0" aria-valuemax="100" id="overall-bar-wrap">
-        <span id="overall-bar"></span>
+  <main class="main">
+    <header class="page-head">
+      <div>
+        <h1 id="greeting">Good morning</h1>
+        <p>Here's where all 9 projects stand. 100% means ready for deployment.</p>
       </div>
-      <div class="overall-note" id="overall-note">Average of scored projects</div>
+      <div class="head-actions">
+        <label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Search projects..." aria-label="Search projects"><kbd>⌘K</kbd></label>
+        <button class="pill-btn" type="button">This week <span aria-hidden="true">⌄</span></button>
+        <button class="icon-btn" type="button" aria-label="Notifications">♧<i></i></button>
+        <button class="primary-btn" type="button">+ New project</button>
+        <div class="date-pill"><span aria-hidden="true">▦</span><span id="clock-date">—</span><strong id="clock-time">--:--:-- IST</strong></div>
+      </div>
+    </header>
+
+    <section class="stats card" aria-label="Summary">
+      <div class="stat overall-stat">
+        <span class="stat-label">Overall progress</span>
+        <div class="overall-line"><strong id="overall-value">—</strong><div class="bar big" role="progressbar" aria-label="Overall progress" aria-valuemin="0" aria-valuemax="100" id="overall-bar-wrap"><span id="overall-bar"></span><b id="overall-bar-label"></b></div></div>
+        <small id="overall-note">across 9 projects</small>
+      </div>
+      <div class="stat"><span class="stat-label">Active projects</span><strong>9</strong><small>2 in final review</small></div>
+      <div class="stat"><span class="stat-label">Deployed</span><strong id="deployed-count">—</strong><small><i class="dot green"></i><span id="deployed-note">live links verified</span></small></div>
+      <div class="stat" id="pending"><span class="stat-label">Pending from owner</span><strong id="pending-count">—</strong><small><i class="dot amber"></i>waiting on your input</small></div>
+      <div class="stat"><span class="stat-label">Last sync</span><strong class="sync-title">GitHub · Pages</strong><small><i class="dot green"></i>All up to date</small><small id="updated-at">—</small></div>
+    </section>
+
+    <div class="toolbar" id="projects">
+      <div class="filters" role="group" aria-label="Filter projects">
+        <button class="filter active" data-filter="all" type="button">All (9)</button>
+        <button class="filter" data-filter="progress" type="button">In progress</button>
+        <button class="filter" data-filter="near" type="button">Near launch</button>
+        <button class="filter" data-filter="daily" type="button">Daily</button>
+        <button class="filter" data-filter="action" type="button">Needs action</button>
+      </div>
+      <div class="sort"><span>Sorted by progress</span><span aria-hidden="true">⇅</span><span class="view-btns"><button class="active" type="button" aria-label="Grid view">▦</button><button type="button" aria-label="List view">☰</button></span></div>
     </div>
-  </section>
 
-  <section aria-label="Projects">
-    <div class="grid" id="project-grid"></div>
+    <section class="grid" id="project-grid" aria-label="Projects"></section>
     <p class="empty" id="load-error" hidden>Could not load project data. Check <code>data/projects.json</code>.</p>
-  </section>
 
-  <section class="card safety">
-    <h2>Local testing &amp; environment files</h2>
-    <p>Download a project's test pack, follow it on your own machine, and report the result before calling anything good or working as expected.</p>
-    <p><strong>Environment templates contain key names only — never real secrets.</strong> Copy a template to <code>.env</code> on your machine, fill values locally, and never commit a filled <code>.env</code> to GitHub.</p>
-  </section>
-</main>
-
-<footer class="wrap footer">
-  <span>Project Control Room</span>
-  <span>Updated from <code>data/projects.json</code> · Times in IST (Asia/Kolkata)</span>
-</footer>
-
+    <footer class="footer" id="activity">
+      <span id="footer-note">Last full audit — · 9 projects checked</span>
+      <span>● Control Room v2.4.1</span>
+    </footer>
+  </main>
+</div>
 <script src="assets/app.js"></script>
 </body>
 </html>
