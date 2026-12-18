@@ -98,3 +98,10 @@ html{scroll-behavior:smooth}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 @media(max-width:620px){.toast{bottom:92px}.project:active{background:#f8f9fc}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+@media(max-width:620px){
+ .page-head>div:first-child{display:none}
+ .filters{flex-wrap:wrap;overflow:visible}
+ .compact-main small{white-space:normal}
+ .detail-panel .updated{padding-right:44px}
+ .footer{flex-direction:column;gap:4px}
+}

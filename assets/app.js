@@ -111,3 +111,12 @@ document.querySelectorAll("[data-nav]").forEach(a=>a.addEventListener("click",e=
  else if(act==="settings"){toast("Theme: Option 2 desktop · Mobile Option 2 · IST");}
 }));
 document.addEventListener("keydown",e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==="k"){e.preventDefault();document.getElementById("search")?.focus();}});
+
+document.querySelectorAll("[data-mnav]").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();
+ document.querySelectorAll("[data-mnav]").forEach(x=>x.classList.toggle("active",x===a));
+ const act=a.dataset.mnav;
+ if(act==="projects")setFilter("all");
+ else if(act==="activity"){setFilter("action");toast("Projects needing your input");}
+ else if(act==="reports"){if(!sortByProgress)document.getElementById("sort-btn")?.click();toast("Sorted by latest progress");}
+ else toast("Theme: Mobile Option 2 · tap a project for details");
+ document.getElementById("projects").scrollIntoView({behavior:"smooth"});}));
