@@ -67,3 +67,19 @@ h1{font-size:27px;letter-spacing:-.03em;margin:0;color:var(--navy)}.page-head p{
 .bottom-nav{display:none}
 @media(max-width:620px){.bottom-nav{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.97);border-top:1px solid var(--line);padding:9px 8px calc(9px + env(safe-area-inset-bottom));z-index:20;text-align:center}
 .bottom-nav a{text-decoration:none;color:var(--muted);font-size:12px;font-weight:600}.bottom-nav a.active{color:var(--indigo)}.bottom-nav span{display:block;font-size:19px;line-height:1.1}}
+.detail-overlay{position:fixed;inset:0;background:rgba(16,24,40,.45);z-index:50;display:flex;justify-content:flex-end}
+.detail-overlay[hidden]{display:none}
+.detail-panel{background:#fff;width:min(560px,100%);height:100%;overflow-y:auto;padding:24px;box-shadow:-16px 0 40px rgba(16,24,40,.18);animation:slidein .25s ease}
+@keyframes slidein{from{transform:translateX(24px);opacity:.6}to{transform:none;opacity:1}}
+.detail-close{float:right;border:1px solid var(--line);background:#fff;border-radius:8px;width:34px;height:34px;font-size:20px;cursor:pointer}
+.detail-panel h3{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:#475467;margin:22px 0 10px}
+.detail-score{display:flex;align-items:end;gap:16px;margin-top:18px}.detail-score small{display:block;color:var(--muted)}.detail-score strong{font-size:30px;letter-spacing:-.03em}
+.status-pill{margin-left:auto;background:#eef0ff;color:var(--indigo);font-weight:650;font-size:12px;border-radius:999px;padding:4px 10px}
+.bd-row{display:grid;grid-template-columns:170px 1fr 48px;align-items:center;gap:12px;padding:7px 0;border-bottom:1px solid #f2f4f7}
+.bd-row strong{text-align:right;font-variant-numeric:tabular-nums}
+.detail-meta{display:grid;gap:12px}.detail-meta small{display:block;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.05em;font-weight:700}
+.detail-meta a{color:var(--indigo);font-weight:600;text-decoration:none;word-break:break-all}
+.evidence{color:#344054;background:#f8f9fc;border-radius:10px;padding:12px}
+.project{cursor:pointer}
+@media(max-width:620px){.detail-panel{width:100%;padding:18px 16px 90px}.bd-row{grid-template-columns:132px 1fr 44px}}
+@media(prefers-reduced-motion:reduce){.detail-panel{animation:none}}
