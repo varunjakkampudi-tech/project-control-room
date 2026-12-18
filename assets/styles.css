@@ -43,3 +43,5 @@ h1{font-size:27px;letter-spacing:-.03em;margin:0;color:var(--navy)}.page-head p{
 @media(max-width:620px){.main{padding:16px}.grid{grid-template-columns:1fr}nav{grid-template-columns:repeat(2,1fr)}.search{min-width:100%}.meta{grid-template-columns:1fr 1fr}.toolbar{align-items:flex-start;flex-direction:column}}
 @media(prefers-reduced-motion:reduce){.bar>span{transition:none}}
 @media(max-width:620px){.overall-stat{grid-column:1/-1}.overall-line{gap:12px}.bar.big{min-width:120px}}
+.change{white-space:nowrap}
+@media(max-width:900px){.bar.big b{display:none}}
