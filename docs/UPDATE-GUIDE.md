@@ -46,3 +46,11 @@ Frontend previews use GitHub Pages live links where available and are labelled
 "Preview live" (not production). Backend/full deployment moves to VPS only
 once all projects are 100% deployment-ready; after VPS deployment, frontend
 and backend move to the VPS and repositories are made private.
+
+## 92% review gate
+
+Once a project reaches 92% production-ready, run a ChatGPT cloud/Codex review
+(model "luna 6 with light" where available) for that repo, one repo at a time.
+Evaluate every suggested fix for necessity and quality — never apply blindly —
+implement the worthwhile fixes, and iterate until the review approves.
+Track this gate per project in the detail evidence.
