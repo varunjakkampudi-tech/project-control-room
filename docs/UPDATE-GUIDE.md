@@ -1,0 +1,32 @@
+# Update Guide
+
+## Architecture
+
+Static site, no build step. `index.html` + `assets/` render
+`data/projects.json` in the browser; the header clock uses the
+`Asia/Kolkata` timezone. GitHub Pages serves the `main` branch root.
+
+```text
+data/projects.json ──► assets/app.js ──► project cards
+test-packs/*.md    ──► download buttons
+env-templates/*    ──► download buttons (key names only)
+```
+
+## Updating a project
+
+1. Verify the new percentage against real evidence (tests, CI, live checks).
+   100% only when ready for deployment.
+2. In `data/projects.json`: `previous` = old `latest`; set new `latest`,
+   `status`, `domain`, `pending`. Set `updated_at_ist` to now (IST).
+3. Refresh the test pack if setup or flows changed.
+4. `python3 scripts/validate.py` must pass.
+5. Commit on `develop`, promote to `main` when green, verify the live page.
+
+## Rules
+
+- Only `main` (production) and `develop` branches.
+- No real secrets, filled `.env` files, passwords, OTPs or private details —
+  this repository is public.
+- Env templates: key names only, values always blank.
+- Pending items: only what genuinely needs the owner (factual input,
+  spending, legal self-approval, client/third-party approval, approval taps).

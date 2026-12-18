@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project Control Room</title>
+<meta name="description" content="One place to track every project's progress, links, domain status, pending items and local test packs.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%23635bff%27/%3E%3Cpath d=%27M16 24h32M16 40h32%27 stroke=%27white%27 stroke-width=%277%27 stroke-linecap=%27round%27/%3E%3C/svg%3E">
+<meta property="og:title" content="Project Control Room">
+<meta property="og:description" content="Every project: progress, links, domain status, pending items and local test packs.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="docs/dashboard.png">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <div class="brand"><span class="mark" aria-hidden="true"></span> Project Control Room</div>
+    <div class="clock" aria-label="Current time in India">
+      <span id="clock-date">—</span>
+      <strong id="clock-time">--:--:-- IST</strong>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <h1>All projects, one clear view.</h1>
+      <p class="sub">Progress, repository and live links, domain status, what is pending from the owner, and a downloadable local test pack for every project. 100% means ready for deployment.</p>
+      <p class="updated">Last updated: <strong id="updated-at">—</strong></p>
+    </div>
+    <div class="overall card">
+      <div class="overall-label">Overall progress</div>
+      <div class="overall-value" id="overall-value">—</div>
+      <div class="bar" role="progressbar" aria-label="Overall progress" aria-valuemin="0" aria-valuemax="100" id="overall-bar-wrap">
+        <span id="overall-bar"></span>
+      </div>
+      <div class="overall-note" id="overall-note">Average of scored projects</div>
+    </div>
+  </section>
+
+  <section aria-label="Projects">
+    <div class="grid" id="project-grid"></div>
+    <p class="empty" id="load-error" hidden>Could not load project data. Check <code>data/projects.json</code>.</p>
+  </section>
+
+  <section class="card safety">
+    <h2>Local testing &amp; environment files</h2>
+    <p>Download a project's test pack, follow it on your own machine, and report the result before calling anything good or working as expected.</p>
+    <p><strong>Environment templates contain key names only — never real secrets.</strong> Copy a template to <code>.env</code> on your machine, fill values locally, and never commit a filled <code>.env</code> to GitHub.</p>
+  </section>
+</main>
+
+<footer class="wrap footer">
+  <span>Project Control Room</span>
+  <span>Updated from <code>data/projects.json</code> · Times in IST (Asia/Kolkata)</span>
+</footer>
+
+<script src="assets/app.js"></script>
+</body>
+</html>
