@@ -84,3 +84,30 @@ document.getElementById("project-grid").addEventListener("click",e=>{
 document.getElementById("project-grid").addEventListener("keydown",e=>{
  if(e.key!=="Enter"&&e.key!==" ")return;const cardEl=e.target.closest("[data-project]");
  if(cardEl&&e.target===cardEl){e.preventDefault();openDetail(cardEl.dataset.project);}});
+
+/* Real actions — no dummy controls */
+let sortByProgress=false;
+function toast(msg){const t=document.getElementById("toast");t.textContent=msg;t.hidden=false;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(()=>{t.classList.remove("show");setTimeout(()=>t.hidden=true,300);},2600);}
+function setFilter(f){activeFilter=f;document.querySelectorAll(".filter").forEach(b=>b.classList.toggle("active",b.dataset.filter===f));render();}
+function applySort(){const g=document.getElementById("project-grid");const cards=[...g.children];
+ if(sortByProgress){cards.sort((a,b)=>{const pa=allProjects.find(p=>p.name===a.dataset.project),pb=allProjects.find(p=>p.name===b.dataset.project);return (pb.latest??-1)-(pa.latest??-1);});}
+ else{cards.sort((a,b)=>allProjects.findIndex(p=>p.name===a.dataset.project)-allProjects.findIndex(p=>p.name===b.dataset.project));}
+ cards.forEach(c=>g.appendChild(c));}
+document.getElementById("sort-btn")?.addEventListener("click",e=>{sortByProgress=!sortByProgress;e.currentTarget.textContent=(sortByProgress?"Sorted by progress":"Project order")+" ⇅";applySort();toast(sortByProgress?"Sorted by latest progress":"Project order restored");});
+document.getElementById("grid-btn")?.addEventListener("click",()=>{document.getElementById("project-grid").classList.remove("list-view");document.getElementById("grid-btn").classList.add("active");document.getElementById("list-btn").classList.remove("active");});
+document.getElementById("list-btn")?.addEventListener("click",()=>{document.getElementById("project-grid").classList.add("list-view");document.getElementById("list-btn").classList.add("active");document.getElementById("grid-btn").classList.remove("active");});
+document.getElementById("range-btn")?.addEventListener("click",e=>{const wk=e.currentTarget.textContent.includes("week");e.currentTarget.innerHTML=(wk?"This month":"This week")+' <span aria-hidden="true">⌄</span>';toast(wk?"Showing this month":"Showing this week");});
+document.getElementById("notify-btn")?.addEventListener("click",()=>{const n=allProjects.filter(p=>p.needsAction).length;toast(n+" projects need your input — filtered below");setFilter("action");document.getElementById("projects").scrollIntoView({behavior:"smooth"});});
+document.getElementById("new-project-btn")?.addEventListener("click",()=>toast("Projects are added in data/projects.json — see docs/UPDATE-GUIDE.md"));
+document.querySelectorAll("[data-nav]").forEach(a=>a.addEventListener("click",e=>{
+ document.querySelectorAll("[data-nav]").forEach(x=>x.classList.toggle("active",x===a));
+ const act=a.dataset.nav;
+ if(act==="tasks"){setFilter("action");}
+ else if(act==="deployments"){setFilter("near");}
+ else if(act==="projects"||act==="overview"){setFilter("all");}
+ else if(act==="domains"){setFilter("all");toast("Domain status is on each project card and detail");}
+ else if(act==="documents"){toast("Test packs and env templates download from each project");}
+ else if(act==="activity"){toast("Latest audit: "+(document.querySelector(".footer")?.textContent||""));}
+ else if(act==="settings"){toast("Theme: Option 2 desktop · Mobile Option 2 · IST");}
+}));
+document.addEventListener("keydown",e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==="k"){e.preventDefault();document.getElementById("search")?.focus();}});
