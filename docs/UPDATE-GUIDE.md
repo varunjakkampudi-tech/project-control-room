@@ -30,3 +30,12 @@ env-templates/*    ──► download buttons (key names only)
 - Env templates: key names only, values always blank.
 - Pending items: only what genuinely needs the owner (factual input,
   spending, legal self-approval, client/third-party approval, approval taps).
+
+## UI quality standard (all projects)
+
+Every view must match the selected design image faithfully, with best
+responsive desktop/tablet/mobile adaptation derived from it. Include polished
+loading states, lazy loading where it helps, smooth purposeful animations,
+designed error/empty pages, and perfect logo/icon treatment. Check every
+route/view at desktop, tablet and mobile for broken, clipped, overflowing or
+unsmooth UI and fix before reporting progress.
