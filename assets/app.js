@@ -112,6 +112,7 @@ document.querySelectorAll("[data-nav]").forEach(a=>a.addEventListener("click",e=
  else if(act==="documents"){document.getElementById("business").scrollIntoView({behavior:"smooth"});}
  else if(act==="activity"){setFilter("action");document.getElementById("projects").scrollIntoView({behavior:"smooth"});}
  else if(act==="settings"){document.getElementById("business").scrollIntoView({behavior:"smooth"});toast("Rules & gates are in Business & operations");}
+ a.classList.add("active");a.setAttribute("aria-current","true");
 }));
 document.addEventListener("keydown",e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==="k"){e.preventDefault();document.getElementById("search")?.focus();}});
 
@@ -139,4 +140,4 @@ if(!/Mac|iPhone|iPad/.test(navigator.platform))document.querySelector(".search k
 document.getElementById("project-grid").addEventListener("click",e=>{const b=e.target.closest("[data-detail]");if(b){lastFocused=b;openDetail(b.dataset.detail);}});
 
 // initial hash
-[300,800,1500].forEach(t=>setTimeout(()=>{if(location.hash==="#business")document.getElementById("business")?.scrollIntoView();},t));
+[300,800,1500].forEach(t=>setTimeout(()=>{if(location.hash==="#business"){document.getElementById("business")?.scrollIntoView();document.querySelectorAll("[data-nav]").forEach(x=>{const on=x.dataset.nav==="documents";x.classList.toggle("active",on);if(on)x.setAttribute("aria-current","true");else x.removeAttribute("aria-current");});}},t));
