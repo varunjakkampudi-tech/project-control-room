@@ -62,7 +62,7 @@
         <small id="overall-note">across 9 projects</small>
       </div>
       <div class="stat"><span class="stat-label">Active projects</span><strong>9</strong><small>2 in final review</small></div>
-      <div class="stat"><span class="stat-label">Deployed</span><strong id="deployed-count">—</strong><small><i class="dot green"></i><span id="deployed-note">live links verified</span></small></div>
+      <div class="stat"><span class="stat-label">Live links</span><strong id="deployed-count">—</strong><small><i class="dot green"></i><span id="deployed-note">live links verified</span></small></div>
       <div class="stat" id="pending"><span class="stat-label">Pending from owner</span><strong id="pending-count">—</strong><small><i class="dot amber"></i>waiting on your input</small></div>
       <div class="stat"><span class="stat-label">Last sync</span><strong class="sync-title">GitHub · Pages</strong><small><i class="dot green"></i>All up to date</small><small id="updated-at">—</small></div>
     </section>
@@ -78,7 +78,7 @@
       <div class="sort"><button class="sort-btn" id="sort-btn" type="button">Project order ⇅</button><span class="view-btns"><button class="active" id="grid-btn" type="button" aria-label="Grid view">▦</button><button id="list-btn" type="button" aria-label="List view">☰</button></span></div>
     </div>
 
-    <section class="grid" id="project-grid" aria-label="Projects"></section>
+    <section class="grid" id="project-grid" aria-label="Projects"><p class="loading-note">Loading projects…</p></section>
     <p class="empty" id="load-error" hidden>Could not load project data. Check <code>data/projects.json</code>.</p>
 
     <section class="business" id="business" aria-label="Business and operations">

@@ -25,7 +25,7 @@ if(q&&!(p.name+" "+p.subtitle+" "+p.pending).toLowerCase().includes(q))return fa
 if(activeFilter==="progress")return typeof p.latest==="number"&&p.latest<90;
 if(activeFilter==="near")return typeof p.latest==="number"&&p.latest>=90;
 if(activeFilter==="daily")return !!p.daily;
-if(activeFilter==="action")return !/^none/i.test(p.pending);
+if(activeFilter==="action")return !!p.needsAction;
 return true;});
 document.getElementById("project-grid").innerHTML=list.length?list.map(card).join(""):'<p class="empty">No projects match.</p>';}
 document.getElementById("search").addEventListener("input",render);
@@ -41,14 +41,15 @@ document.getElementById("overall-value").textContent=avg+"%";
 document.getElementById("overall-bar").style.width=avg+"%";
 document.getElementById("overall-bar-label").textContent=avg+"%";
 document.getElementById("overall-bar-wrap").setAttribute("aria-valuenow",avg);
-document.getElementById("overall-note").innerHTML=`across 9 projects &nbsp;<span class="change">${avg>=prevAvg?"▲":"▼"} ${Math.abs(avg-prevAvg).toFixed(1)}% vs previous</span>`;
+document.getElementById("overall-note").innerHTML=`across 8 scored projects (of 9) &nbsp;<span class="change">${avg>=prevAvg?"▲":"▼"} ${Math.abs(avg-prevAvg).toFixed(1)}% vs previous</span>`;
 document.getElementById("deployed-count").textContent=data.projects.filter(p=>p.live).length;
-document.getElementById("pending-count").textContent=data.projects.filter(p=>!/^none/i.test(p.pending)).length;
+document.getElementById("pending-count").textContent=data.projects.filter(p=>p.needsAction).length;
 renderBusiness(data.business||[]);render();const dq=new URLSearchParams(location.search).get("project");if(dq)openDetail(dq);document.getElementById("project-grid").addEventListener("click",e=>{const row=e.target.closest(".compact-row");if(row)row.parentElement.classList.toggle("open");});}).catch(()=>{document.getElementById("load-error").hidden=false;});
 
 function pct(v){return typeof v==="number"?v+"%":"—";}
 function breakdownRow(label,v){return `<div class="bd-row"><span>${label}</span><div class="bar"><span style="width:${typeof v==="number"?v:0}%"></span></div><strong>${pct(v)}</strong></div>`;}
-function openDetail(name){const p=allProjects.find(x=>x.name===name);if(!p)return;const b=p.breakdown||{};
+let lastFocused=null;
+function openDetail(name){lastFocused=document.activeElement;const p=allProjects.find(x=>x.name===name);if(!p)return;const b=p.breakdown||{};
 document.getElementById("detail-content").innerHTML=`
 <div class="project-head"><span class="proj-icon" style="background:${esc(p.color)}">${esc(p.icon)}</span><div><h2 id="detail-title">${esc(p.name)}</h2><small>${esc(p.subtitle)}</small></div><span class="updated">${esc(p.updated)}</span></div>
 <div class="detail-score"><div><small>Previous</small><strong>${pct(p.previous)}</strong></div><span class="arrow">→</span><div><small>Latest</small><strong>${pct(p.latest)}</strong></div><span class="status-pill">${esc(p.status)}</span></div>
@@ -72,7 +73,7 @@ ${breakdownRow("Features",b.features)}
 <h3>Evidence</h3><p class="evidence">${esc(b.evidence||"")}</p>
 <div class="card-actions"><a class="btn" href="${esc(p.testPack)}" download>⇩ Download test pack</a><a class="btn" href="${esc(p.envTemplate)}" download>&lt;/&gt; Env template</a></div>`;
 const o=document.getElementById("detail-overlay");o.hidden=false;document.body.style.overflow="hidden";document.getElementById("detail-close").focus();}
-function closeDetail(){document.getElementById("detail-overlay").hidden=true;document.body.style.overflow="";}
+function closeDetail(){document.getElementById("detail-overlay").hidden=true;document.body.style.overflow="";if(lastFocused)lastFocused.focus();}
 document.getElementById("detail-close").addEventListener("click",closeDetail);
 document.getElementById("detail-overlay").addEventListener("click",e=>{if(e.target.id==="detail-overlay")closeDetail();});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeDetail();});
@@ -128,3 +129,5 @@ g.innerHTML=items.map(b=>`<article class="card business-card">
 <div class="pending-strip">⚠ Pending: <strong>${esc(b.pending)}</strong></div>
 ${b.downloadNote?`<small class="biz-note">${esc(b.downloadNote)}</small>`:""}
 </article>`).join("");}
+
+document.getElementById("detail-overlay").addEventListener("keydown",e=>{if(e.key!=="Tab")return;const f=[...e.currentTarget.querySelectorAll("a,button")].filter(el=>el.offsetParent!==null);if(!f.length)return;const first=f[0],last=f[f.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}});

@@ -30,7 +30,8 @@
       },
       "reviewSession": "https://chatgpt.com/c/6b243f01-a800-83ec-bb91-1b8b549115cf",
       "reviewScore": null,
-      "differentiation": "Zero-knowledge AI chat for non-technical business owners: guided setup, plain language, leads/inbox in one simple flow."
+      "differentiation": "Zero-knowledge AI chat for non-technical business owners: guided setup, plain language, leads/inbox in one simple flow.",
+      "needsAction": true
     },
     {
       "domain": "careerscope.tech — active, expires 2027-09-18",
@@ -61,7 +62,8 @@
       },
       "reviewSession": "https://chatgpt.com/c/6b24401a-a23c-83ec-90f1-56721d673b39",
       "reviewScore": null,
-      "differentiation": "End-to-end career companion: plan, resume, interview prep, jobs and skills with privacy-first, no auto-apply."
+      "differentiation": "End-to-end career companion: plan, resume, interview prep, jobs and skills with privacy-first, no auto-apply.",
+      "needsAction": true
     },
     {
       "domain": "Not purchased — buy after all projects done",
@@ -92,7 +94,8 @@
       },
       "reviewSession": null,
       "reviewScore": null,
-      "differentiation": "Trusted local services for Tanuku: WhatsApp-first requests, first valid acceptance, merchant-set pricing, COD."
+      "differentiation": "Trusted local services for Tanuku: WhatsApp-first requests, first valid acceptance, merchant-set pricing, COD.",
+      "needsAction": true
     },
     {
       "domain": "lensmate.tech — active, expires 2027-10-20",
@@ -123,7 +126,8 @@
       },
       "reviewSession": "https://chatgpt.com/c/6b22fedf-60f0-83ee-8d4f-74f456daba86",
       "reviewScore": null,
-      "differentiation": "Private AI spectacles: deliberate capture only, no capture light, mic mute, private audio, owner-controlled memory."
+      "differentiation": "Private AI spectacles: deliberate capture only, no capture light, mic mute, private audio, owner-controlled memory.",
+      "needsAction": true
     },
     {
       "domain": "GitHub Pages",
@@ -154,7 +158,8 @@
       },
       "reviewSession": "https://chatgpt.com/local/6b23b6d9-019c-83ee-97b5-683e4cd400bf",
       "reviewScore": null,
-      "differentiation": "Teacher-style complete lessons for every topic/subtopic with examples, debugging, projects and interview Q&A."
+      "differentiation": "Teacher-style complete lessons for every topic/subtopic with examples, debugging, projects and interview Q&A.",
+      "needsAction": true
     },
     {
       "domain": "Buy after client approval",
@@ -185,7 +190,8 @@
       },
       "reviewSession": "https://chatgpt.com/local/6b23b0a4-1920-83ee-a780-66e531e600b7",
       "reviewScore": 97,
-      "differentiation": "Simple premium gym site: clear price, timings, location and one-tap WhatsApp enquiry for local members."
+      "differentiation": "Simple premium gym site: clear price, timings, location and one-tap WhatsApp enquiry for local members.",
+      "needsAction": true
     },
     {
       "domain": "valuemela.co.in — leased, active",
@@ -193,7 +199,7 @@
       "latest": 86,
       "live": "https://valuemela.co.in",
       "name": "ValueMela",
-      "pending": "None — payment-gateway review in progress",
+      "pending": "Payment-gateway review in progress",
       "previous": 86,
       "repo": null,
       "status": "External review",
@@ -216,7 +222,8 @@
       },
       "reviewSession": null,
       "reviewScore": null,
-      "differentiation": "Honest-price clothing with prepaid-only safety, clear policies and written support."
+      "differentiation": "Honest-price clothing with prepaid-only safety, clear policies and written support.",
+      "needsAction": true
     },
     {
       "domain": "—",
@@ -247,7 +254,8 @@
       },
       "reviewSession": null,
       "reviewScore": null,
-      "differentiation": "Discreet, evidence-based job-search system: 192 shortlisted platforms, tracker and interview roadmap."
+      "differentiation": "Discreet, evidence-based job-search system: 192 shortlisted platforms, tracker and interview roadmap.",
+      "needsAction": true
     },
     {
       "domain": "—",
@@ -278,10 +286,11 @@
       },
       "reviewSession": null,
       "reviewScore": null,
-      "differentiation": "Daily Telugu AI/tech video at 5 PM with captions and thumbnails on YouTube + Instagram."
+      "differentiation": "Daily Telugu AI/tech video at 5 PM with captions and thumbnails on YouTube + Instagram.",
+      "needsAction": false
     }
   ],
-  "updated_at_ist": "2026-12-19 13:51 IST",
+  "updated_at_ist": "2026-12-19 14:25 IST",
   "business": [
     {
       "name": "Website Business Leads",
