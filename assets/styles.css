@@ -156,3 +156,4 @@ html{scroll-behavior:smooth}
 #business,#projects{scroll-margin-top:110px}
 .compact-row{width:100%;background:none;border:0;font:inherit;text-align:left;cursor:pointer}
 .card-actions .btn{white-space:nowrap}
+html,body{overflow-x:hidden}
