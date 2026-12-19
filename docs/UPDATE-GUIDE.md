@@ -54,3 +54,13 @@ Once a project reaches 92% production-ready, run a ChatGPT cloud/Codex review
 Evaluate every suggested fix for necessity and quality — never apply blindly —
 implement the worthwhile fixes, and iterate until the review approves.
 Track this gate per project in the detail evidence.
+
+## 99% definition
+
+Target 99% production-ready per project; remaining 1% is domain/deployment.
+Repo conditions are inside the 99%: only main+develop (work on develop),
+main protection with required checks, premium README/LICENSE/docs/diagrams,
+green CI, no secrets in public repos. 92% gate review happens in a renamed
+Codex cloud session per project (luna 6 light where available), given repo +
+live link, covering UI/features/code quality; fix valid issues, explain
+rejected suggestions, iterate until approved.
