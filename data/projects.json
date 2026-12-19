@@ -122,7 +122,7 @@
         "uiTablet": 80,
         "uiDesktop": 84,
         "features": 70,
-        "evidence": "Measured restatement: ~60% full physical readiness; internal software/firmware essentially complete, 346/346, CI green; no glasses yet; queued for review after Training+WILDHUB 99% and owner recheck"
+        "evidence": "APPROVE internal 100 without hardware. BOM section in LensMate pack: items, images, details, cost, Flipkart/Amazon/local links; paused until hardware update. Kit ~₹6,127 before shipping (verify delivered total before purchase)."
       },
       "reviewSession": "https://chatgpt.com/c/6b22fedf-60f0-83ee-8d4f-74f456daba86",
       "reviewScore": 100,
@@ -291,7 +291,7 @@
       "needsAction": false
     }
   ],
-  "updated_at_ist": "2026-12-19 18:07 IST",
+  "updated_at_ist": "2026-12-19 18:11 IST",
   "business": [
     {
       "name": "Website Business Leads",
