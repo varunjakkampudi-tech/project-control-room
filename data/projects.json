@@ -28,7 +28,8 @@
         "features": 84,
         "evidence": "Measured restatement: ~62% production-ready / ~78% code-complete; 21 blockers; local fixes unpushed pending reconciliation approval"
       },
-      "reviewSession": "https://chatgpt.com/c/6b243f01-a800-83ec-bb91-1b8b549115cf"
+      "reviewSession": "https://chatgpt.com/c/6b243f01-a800-83ec-bb91-1b8b549115cf",
+      "reviewScore": null
     },
     {
       "domain": "careerscope.tech — active, expires 2027-09-18",
@@ -57,7 +58,8 @@
         "features": 42,
         "evidence": "Estimate ~42%; verified 60/328, Stages 1-4 50/57; frontend preview live, registration disabled; CI fix queued"
       },
-      "reviewSession": "https://chatgpt.com/c/6b24401a-a23c-83ec-90f1-56721d673b39"
+      "reviewSession": "https://chatgpt.com/c/6b24401a-a23c-83ec-90f1-56721d673b39",
+      "reviewScore": null
     },
     {
       "domain": "Not purchased — buy after all projects done",
@@ -86,7 +88,8 @@
         "features": 82,
         "evidence": "Measured restatement: ~70% deployment-ready, 0% launch-ready; Phase 01 open, gates 0/6; UI/Pages batch local unpushed"
       },
-      "reviewSession": null
+      "reviewSession": null,
+      "reviewScore": null
     },
     {
       "domain": "lensmate.tech — active, expires 2027-10-20",
@@ -115,7 +118,8 @@
         "features": 70,
         "evidence": "Measured restatement: ~60% full physical readiness; internal software/firmware essentially complete, 346/346, CI green; no glasses yet"
       },
-      "reviewSession": "https://chatgpt.com/c/6b22fedf-60f0-83ee-8d4f-74f456daba86"
+      "reviewSession": "https://chatgpt.com/c/6b22fedf-60f0-83ee-8d4f-74f456daba86",
+      "reviewScore": null
     },
     {
       "domain": "GitHub Pages",
@@ -144,7 +148,8 @@
         "features": 99,
         "evidence": "34/34 courses live; CI green; local/device test pending"
       },
-      "reviewSession": "https://chatgpt.com/local/6b23b6d9-019c-83ee-97b5-683e4cd400bf"
+      "reviewSession": "https://chatgpt.com/local/6b23b6d9-019c-83ee-97b5-683e4cd400bf",
+      "reviewScore": null
     },
     {
       "domain": "Buy after client approval",
@@ -173,7 +178,8 @@
         "features": 97,
         "evidence": "v6.4 live; 90/90 tests; client sign-off pending"
       },
-      "reviewSession": "https://chatgpt.com/local/6b23b0a4-1920-83ee-a780-66e531e600b7"
+      "reviewSession": "https://chatgpt.com/local/6b23b0a4-1920-83ee-a780-66e531e600b7",
+      "reviewScore": null
     },
     {
       "domain": "valuemela.co.in — leased, active",
@@ -202,7 +208,8 @@
         "features": 86,
         "evidence": "Store live prepaid-only; payment-gateway review in progress"
       },
-      "reviewSession": null
+      "reviewSession": null,
+      "reviewScore": null
     },
     {
       "domain": "—",
@@ -231,7 +238,8 @@
         "features": 82,
         "evidence": "288 researched, 192 shortlisted; Phase 2 preparation ~82%"
       },
-      "reviewSession": null
+      "reviewSession": null,
+      "reviewScore": null
     },
     {
       "domain": "—",
@@ -260,7 +268,8 @@
         "features": null,
         "evidence": "Daily Telugu video 5 PM IST on YouTube and Instagram with thumbnails"
       },
-      "reviewSession": null
+      "reviewSession": null,
+      "reviewScore": null
     }
   ],
   "updated_at_ist": "2026-12-19 07:17 IST"
