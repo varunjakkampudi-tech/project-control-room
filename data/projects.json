@@ -168,10 +168,10 @@
       "latest": 99,
       "live": "https://varunjakkampudi-tech.github.io/wildhub-gym-website/",
       "name": "WILDHUB",
-      "pending": "Client sign-off (message sent, awaiting approval); domain wildhubgym.in ₹99 after approval; sitemap processing",
+      "pending": "None — domain future only if needed",
       "previous": 97,
       "repo": "https://github.com/varunjakkampudi-tech/wildhub-gym-website",
-      "status": "Internal 100% approved — overall 99%",
+      "status": "Complete personal project — internal 100%, overall 99%",
       "testPack": "test-packs/wildhub-local-test-pack.md",
       "subtitle": "Gym website · Client site",
       "icon": "W",
@@ -187,12 +187,12 @@
         "uiTablet": 100,
         "uiDesktop": 100,
         "features": 100,
-        "evidence": "Internal 100% approved, overall 99%; v6.8.1; ChatGPT review 97/100; physical device tested by owner 2026-12-19; 2 branches, pipeline green, health monitoring; remaining 1%: client sign-off, domain, sitemap"
+        "evidence": "Client declined website, will update if needed; complete personal project, no client blocker; domain future only."
       },
       "reviewSession": "https://chatgpt.com/local/6b23b0a4-1920-83ee-a780-66e531e600b7",
       "reviewScore": 97,
       "differentiation": "Simple premium gym site: clear price, timings, location and one-tap WhatsApp enquiry for local members.",
-      "needsAction": true
+      "needsAction": false
     },
     {
       "domain": "valuemela.co.in — leased, active",
@@ -291,7 +291,7 @@
       "needsAction": false
     }
   ],
-  "updated_at_ist": "2026-12-19 17:19 IST",
+  "updated_at_ist": "2026-12-19 17:42 IST",
   "business": [
     {
       "name": "Website Business Leads",
