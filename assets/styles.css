@@ -159,3 +159,4 @@ html{scroll-behavior:smooth}
 html,body{overflow-x:hidden}
 .card-actions{flex-wrap:wrap}
 .card-actions .btn{flex:1 1 auto;text-align:center}
+.business-card{padding:20px}
