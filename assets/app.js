@@ -1,9 +1,6 @@
 "use strict";
-function tickClock(){const now=new Date();const hour=Number(new Intl.DateTimeFormat("en-IN",{timeZone:"Asia/Kolkata",hour:"numeric",hour12:false}).format(now));
-document.getElementById("greeting").textContent=hour<12?"Good morning":hour<17?"Good afternoon":"Good evening";
-document.getElementById("clock-date").textContent=new Intl.DateTimeFormat("en-IN",{timeZone:"Asia/Kolkata",weekday:"short",day:"numeric",month:"short",year:"numeric"}).format(now);
-document.getElementById("clock-time").textContent=new Intl.DateTimeFormat("en-IN",{timeZone:"Asia/Kolkata",hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:true}).format(now).toUpperCase()+" IST";}
-tickClock();setInterval(tickClock,1000);
+(function(){const hour=Number(new Intl.DateTimeFormat("en-IN",{timeZone:"Asia/Kolkata",hour:"numeric",hour12:false}).format(new Date()));document.getElementById("greeting").textContent=hour<12?"Good morning":hour<17?"Good afternoon":"Good evening";})();
+
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let allProjects=[],activeFilter="all";
 function metaLink(label,href,text,dot){const inner=`<small>${label}</small><span><i class="dot ${dot}"></i>${esc(text)}</span>`;return href?`<a href="${esc(href)}" target="_blank" rel="noopener">${inner}</a>`:`<div>${inner}</div>`;}
@@ -34,7 +31,7 @@ document.getElementById("project-grid").innerHTML=list.length?list.map(card).joi
 document.getElementById("search").addEventListener("input",render);
 document.querySelectorAll(".filter").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".filter").forEach(x=>x.classList.remove("active"));b.classList.add("active");activeFilter=b.dataset.filter;render();}));
 fetch("data/projects.json").then(r=>{if(!r.ok)throw new Error(r.status);return r.json();}).then(data=>{
-allProjects=data.projects;
+allProjects=data.projects;document.getElementById("last-updated").textContent=data.updated_at_ist||"—";
 document.getElementById("updated-at").textContent=data.updated_at_ist;
 document.getElementById("footer-note").textContent=`Last full audit ${data.updated_at_ist} · 9 projects checked`;
 const scored=data.projects.filter(p=>typeof p.latest==="number");
