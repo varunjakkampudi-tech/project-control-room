@@ -5,7 +5,7 @@ const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 let allProjects=[],activeFilter="all";
 function metaLink(label,href,text,dot){const inner=`<small>${label}</small><span><i class="dot ${dot}"></i>${esc(text)}</span>`;return href?`<a href="${esc(href)}" target="_blank" rel="noopener">${inner}</a>`:`<div>${inner}</div>`;}
 
-const ICON_PATHS={OraOne:'M4 5h16v11H8l-4 4z',CareerScope:'M4 7h16v13H4zM9 7V5h6v2',FixHub24:'M14 7a4 4 0 1 0-5 5L4 17l3 3 5-5a4 4 0 0 0 5-5l-3 3-3-1-1-3z',LensMate:'M3 10h7l2 3 2-3h7v6h-7l-2-3-2 3H3z',Training:'M4 5h13a3 3 0 0 1 3 3v11H7a3 3 0 0 1-3-3zM4 16a3 3 0 0 1 3-3h13',WILDHUB:'M6 9v6M3 11v2M18 9v6M21 11v2M6 12h12',ValueMela:'M5 8h14l-1 12H6zM9 8a3 3 0 0 1 6 0',Jobs:'M4 8h16v11H4zM9 8V6h6v2M4 13h16','AI World 360':'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18'};
+const ICON_PATHS={'Website Business Leads':'M4 6h16v12H4zM4 7l8 6 8-6','Freelancing Profiles':'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM5 21a7 7 0 0 1 14 0','Konic Salon':'M6 4v16M6 8c6-4 12 0 12 6-6 4-12 0-12-6','Rules & Gates':'M12 3l7 3v6c0 5-3 8-7 9-4-1-7-4-7-9V6z',OraOne:'M4 5h16v11H8l-4 4z',CareerScope:'M4 7h16v13H4zM9 7V5h6v2',FixHub24:'M14 7a4 4 0 1 0-5 5L4 17l3 3 5-5a4 4 0 0 0 5-5l-3 3-3-1-1-3z',LensMate:'M3 10h7l2 3 2-3h7v6h-7l-2-3-2 3H3z',Training:'M4 5h13a3 3 0 0 1 3 3v11H7a3 3 0 0 1-3-3zM4 16a3 3 0 0 1 3-3h13',WILDHUB:'M6 9v6M3 11v2M18 9v6M21 11v2M6 12h12',ValueMela:'M5 8h14l-1 12H6zM9 8a3 3 0 0 1 6 0',Jobs:'M4 8h16v11H4zM9 8V6h6v2M4 13h16','AI World 360':'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18'};
 function iconSvg(name){const d=ICON_PATHS[name]||'M5 5h14v14H5z';return `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`}
 function card(p){const scored=typeof p.latest==="number";const change=scored&&typeof p.previous==="number"?p.latest-p.previous:null;
 const changeHtml=change===null?"":`<span class="change${change===0?" flat":""}">${change>0?"▲ "+change+"%":change===0?"■ 0%":"▼ "+Math.abs(change)+"%"}</span>`;
@@ -70,7 +70,7 @@ ${breakdownRow("Features",b.features)}
 <div><small>GitHub repo</small>${p.repo?`<a href="${esc(p.repo)}" target="_blank" rel="noopener">${esc(p.repo.replace("https://github.com/",""))}</a>`:"—"}</div>
 <div><small>Live / preview</small>${p.live?`<a href="${esc(p.live)}" target="_blank" rel="noopener">${esc(p.liveLabel)} — open</a>`:esc(p.liveLabel)}</div>
 <div><small>Domain</small><span>${esc(p.domain)}</span></div>
-<div><small>ChatGPT / Codex review session</small>${p.reviewSession?`<a href="${esc(p.reviewSession)}" target="_blank" rel="noopener">Open review session</a>`:"<span>Starts at 92% production-ready</span>"}</div>
+<div><small>ChatGPT / Codex review session</small>${p.reviewSession?`<a href="${esc(p.reviewSession)}" target="_blank" rel="noopener">Open review session</a>`:"<span>No review session linked yet</span>"}</div>
 <div><small>ChatGPT review score (target ≥96/100)</small><span>${p.reviewScore?p.reviewScore+"/100":(p.reviewStatus||"Not reviewed yet — gate at 92%")}</span></div>
 <div><small>Pending from owner</small><span>${esc(p.pending)}</span></div>
 </div>
