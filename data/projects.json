@@ -159,7 +159,8 @@
       "reviewSession": "https://chatgpt.com/local/6b23b6d9-019c-83ee-97b5-683e4cd400bf",
       "reviewScore": null,
       "differentiation": "Teacher-style complete lessons for every topic/subtopic with examples, debugging, projects and interview Q&A.",
-      "needsAction": true
+      "needsAction": true,
+      "reviewStatus": "Review in progress — internal 82/100, overall 62/100, loop continuing"
     },
     {
       "domain": "Buy after client approval",
@@ -290,7 +291,7 @@
       "needsAction": false
     }
   ],
-  "updated_at_ist": "2026-12-19 15:03 IST",
+  "updated_at_ist": "2026-12-19 15:25 IST",
   "business": [
     {
       "name": "Website Business Leads",
