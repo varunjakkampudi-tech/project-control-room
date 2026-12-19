@@ -309,7 +309,7 @@
       "color": "#be185d",
       "status": "Internal 100% · overall 99% · ChatGPT 99/100 approved",
       "detail": "Live: https://varunjakkampudi-tech.github.io/konic-salon-system/ — repo public, 2 branches, release v1.1.0.",
-      "detail2": "ChatGPT review 99/100 approved. Remaining 1%: client sign-off and domain.",
+      "detail2": "ChatGPT review 99/100 approved. Review session: https://chatgpt.com/c/6b2639e0-3d84-83ee-a6e0-fa21d60a62f1 — loop until internal 100 / overall 99 confirmed. Remaining 1%: client sign-off and domain.",
       "pending": "Client sign-off; domain after approval. SIM item tracked separately until resolved.",
       "downloadNote": ""
     },
@@ -323,6 +323,5 @@
       "pending": "Legal self-approvals, local-machine tests, spending approvals at gates.",
       "downloadNote": ""
     }
-  ],
-  "controlRoomReviewSession": "https://chatgpt.com/c/6b2639e0-3d84-83ee-a6e0-fa21d60a62f1"
+  ]
 }
