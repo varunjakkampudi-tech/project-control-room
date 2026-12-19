@@ -139,4 +139,4 @@ if(!/Mac|iPhone|iPad/.test(navigator.platform))document.querySelector(".search k
 document.getElementById("project-grid").addEventListener("click",e=>{const b=e.target.closest("[data-detail]");if(b){lastFocused=b;openDetail(b.dataset.detail);}});
 
 // initial hash
-setTimeout(()=>{if(location.hash==="#business")document.getElementById("business")?.scrollIntoView();},300);
+[300,800,1500].forEach(t=>setTimeout(()=>{if(location.hash==="#business")document.getElementById("business")?.scrollIntoView();},t));
