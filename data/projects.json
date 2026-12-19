@@ -159,13 +159,13 @@
     {
       "domain": "Buy after client approval",
       "envTemplate": "env-templates/wildhub.env.example",
-      "latest": 97,
+      "latest": 99,
       "live": "https://varunjakkampudi-tech.github.io/wildhub-gym-website/",
       "name": "WILDHUB",
-      "pending": "Client final sign-off; local-machine test",
+      "pending": "Client sign-off (message sent, awaiting approval); domain wildhubgym.in ₹99 after approval; sitemap processing",
       "previous": 97,
       "repo": "https://github.com/varunjakkampudi-tech/wildhub-gym-website",
-      "status": "Approved 97/100 v6.7 — fixing to 99%",
+      "status": "Internal 100% approved — overall 99%",
       "testPack": "test-packs/wildhub-local-test-pack.md",
       "subtitle": "Gym website · Client site",
       "icon": "W",
@@ -175,13 +175,13 @@
       "domainShort": "Buy after approval",
       "daily": false,
       "breakdown": {
-        "frontend": 97,
+        "frontend": 100,
         "backend": null,
-        "uiMobile": 97,
-        "uiTablet": 97,
-        "uiDesktop": 98,
-        "features": 97,
-        "evidence": "ChatGPT review 9.7/10 = 97/100 approved; release v6.7; fixes done; remaining device checks, client sign-off, domain after approval"
+        "uiMobile": 100,
+        "uiTablet": 100,
+        "uiDesktop": 100,
+        "features": 100,
+        "evidence": "Internal 100% approved, overall 99%; v6.8.1; ChatGPT review 97/100; physical device tested by owner 2026-12-19; 2 branches, pipeline green, health monitoring; remaining 1%: client sign-off, domain, sitemap"
       },
       "reviewSession": "https://chatgpt.com/local/6b23b0a4-1920-83ee-a780-66e531e600b7",
       "reviewScore": 97,
@@ -281,5 +281,5 @@
       "differentiation": "Daily Telugu AI/tech video at 5 PM with captions and thumbnails on YouTube + Instagram."
     }
   ],
-  "updated_at_ist": "2026-12-19 10:38 IST"
+  "updated_at_ist": "2026-12-19 11:58 IST"
 }
