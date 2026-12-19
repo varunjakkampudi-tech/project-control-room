@@ -21,7 +21,7 @@ ${score}
 </div></article>`;}
 function render(){const q=document.getElementById("search").value.trim().toLowerCase();
 const list=allProjects.filter(p=>{
-if(q&&!(p.name+" "+p.subtitle+" "+p.pending).toLowerCase().includes(q))return false;
+if(q&&!(p.name+" "+p.subtitle+" "+p.pending+" "+p.status+" "+p.domain+" "+(p.repo||"")+" "+(p.live||"")).toLowerCase().includes(q))return false;
 if(activeFilter==="progress")return typeof p.latest==="number"&&p.latest<90;
 if(activeFilter==="near")return typeof p.latest==="number"&&p.latest>=90;
 if(activeFilter==="daily")return !!p.daily;
@@ -118,7 +118,7 @@ document.querySelectorAll("[data-mnav]").forEach(a=>a.addEventListener("click",e
  if(act==="projects")setFilter("all");
  else if(act==="activity"){setFilter("action");toast("Projects needing your input");}
  else if(act==="reports"){if(!sortByProgress)document.getElementById("sort-btn")?.click();toast("Sorted by latest progress");}
- else toast("Theme: Mobile Option 2 · tap a project for details");
+ else document.getElementById("business").scrollIntoView({behavior:"smooth"});
  document.getElementById("projects").scrollIntoView({behavior:"smooth"});}));
 
 function renderBusiness(items){const g=document.getElementById("business-grid");if(!g)return;

@@ -13,7 +13,7 @@ are reverified at every update.
 ## Live site
 
 GitHub Pages from the `main` branch (root). The header shows a live IST
-(Asia/Kolkata) clock and the last-updated time from `data/projects.json`.
+last-updated time (Asia/Kolkata) from `data/projects.json`.
 
 ## How to update
 
@@ -40,7 +40,7 @@ commit a filled `.env` to GitHub — not even to a private repository.
 
 ```text
 index.html            Dashboard (clean white / ink / indigo)
-assets/               Styles and script (live IST clock, rendering)
+assets/               Styles and script (last-updated display, rendering)
 data/projects.json    Single source of truth for all project data
 test-packs/           Downloadable local test pack per project
 env-templates/        Key-name-only environment templates
