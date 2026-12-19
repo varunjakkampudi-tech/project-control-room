@@ -33,7 +33,7 @@ if(activeFilter==="action")return !!p.needsAction;
 return true;});
 if(window.__sortByProgress)list.sort((a,b)=>(b.latest??-1)-(a.latest??-1));document.getElementById("project-grid").innerHTML=list.length?list.map(card).join(""):'<p class="empty">No projects match.</p>';}
 document.getElementById("search").addEventListener("input",render);
-document.querySelectorAll(".filter").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".filter").forEach(x=>{x.classList.remove("active");x.setAttribute("aria-pressed","false");});b.classList.add("active");b.setAttribute("aria-pressed","true");activeFilter=b.dataset.filter;render();}));
+document.querySelectorAll(".filter").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll("[data-nav],[data-mnav]").forEach(x=>{x.classList.remove("active");x.removeAttribute("aria-current");});document.querySelectorAll(".filter").forEach(x=>{x.classList.remove("active");x.setAttribute("aria-pressed","false");});b.classList.add("active");b.setAttribute("aria-pressed","true");activeFilter=b.dataset.filter;render();}));
 fetch("data/projects.json").then(r=>{if(!r.ok)throw new Error(r.status);return r.json();}).then(data=>{
 allProjects=data.projects;document.getElementById("last-updated").textContent=data.updated_at_ist||"—";
 document.getElementById("updated-at").textContent=data.updated_at_ist;
@@ -140,4 +140,4 @@ if(!/Mac|iPhone|iPad/.test(navigator.platform))document.querySelector(".search k
 document.getElementById("project-grid").addEventListener("click",e=>{const b=e.target.closest("[data-detail]");if(b){lastFocused=b;openDetail(b.dataset.detail);}});
 
 // initial hash
-[300,800,1500].forEach(t=>setTimeout(()=>{if(location.hash==="#business"){document.getElementById("business")?.scrollIntoView();document.querySelectorAll("[data-nav]").forEach(x=>{const on=x.dataset.nav==="documents";x.classList.toggle("active",on);if(on)x.setAttribute("aria-current","true");else x.removeAttribute("aria-current");});}},t));
+[300,800,1500].forEach(t=>setTimeout(()=>{if(location.hash==="#projects"){document.querySelectorAll("[data-nav]").forEach(x=>{const on=x.dataset.nav==="projects";x.classList.toggle("active",on);if(on)x.setAttribute("aria-current","true");else x.removeAttribute("aria-current");});}if(location.hash==="#business"){document.getElementById("business")?.scrollIntoView();document.querySelectorAll("[data-nav]").forEach(x=>{const on=x.dataset.nav==="documents";x.classList.toggle("active",on);if(on)x.setAttribute("aria-current","true");else x.removeAttribute("aria-current");});}},t));
