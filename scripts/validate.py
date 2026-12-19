@@ -52,6 +52,9 @@ for token in ["search","project-grid","detail-overlay","bottom-nav"]:
 if 'role="button"' in js: errors.append("nested interactive card role")
 for token in ["needsAction","aria-pressed","data-detail"]:
     if token not in js: errors.append(f"missing behaviour {token}")
+import subprocess
+r=subprocess.run(["node","tests/browser-check.mjs"],capture_output=True,text=True)
+if r.returncode: errors.append("browser-check: "+r.stdout+r.stderr)
 if errors:
     print("FAIL")
     for e in errors: print(" -", e)
