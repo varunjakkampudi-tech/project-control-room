@@ -118,7 +118,7 @@ document.querySelectorAll("[data-mnav]").forEach(a=>a.addEventListener("click",e
  if(act==="projects")setFilter("all");
  else if(act==="activity"){setFilter("action");toast("Projects needing your input");}
  else if(act==="reports"){if(!sortByProgress)document.getElementById("sort-btn")?.click();toast("Sorted by latest progress");}
- else {document.getElementById("business").scrollIntoView({behavior:"smooth"});return;}
+ else {history.replaceState(null,"","#business");document.getElementById("business").scrollIntoView({behavior:"smooth"});return;}
  document.getElementById("projects").scrollIntoView({behavior:"smooth"});}));
 
 function renderBusiness(items){const g=document.getElementById("business-grid");if(!g)return;
