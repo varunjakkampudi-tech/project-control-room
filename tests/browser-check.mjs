@@ -2,7 +2,7 @@ import fs from 'node:fs';
 const html=fs.readFileSync('index.html','utf8'), js=fs.readFileSync('assets/app.js','utf8'), css=fs.readFileSync('assets/styles.css','utf8'), data=JSON.parse(fs.readFileSync('data/projects.json','utf8'));
 const fail=m=>{console.error('FAIL',m);process.exit(1)};
 if(data.projects.length!==9)fail('9 projects');
-if(data.projects.filter(p=>p.needsAction).length!==8)fail('needsAction count');
+if(data.projects.filter(p=>p.needsAction).length!==7)fail('needsAction count');
 for(const t of ['search','project-grid','detail-overlay','bottom-nav','business-grid'])if(!html.includes(t))fail('control '+t);
 if(js.includes('role="button"'))fail('nested interactive');
 for(const t of ['data-detail','aria-pressed','return;}','Ctrl+K'])if(!js.includes(t))fail('behaviour '+t);
