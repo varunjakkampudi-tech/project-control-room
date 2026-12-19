@@ -12,8 +12,7 @@ are reverified at every update.
 
 ## Live site
 
-GitHub Pages from the `main` branch (root). The header shows a live IST
-last-updated time (Asia/Kolkata) from `data/projects.json`.
+GitHub Pages from the `main` branch (root). The header shows the stored IST last-updated timestamp (Asia/Kolkata) from `data/projects.json`.
 
 ## How to update
 
