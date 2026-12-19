@@ -24,7 +24,7 @@
       <a class="nav-item" href="#projects" data-nav="projects"><span aria-hidden="true">▱</span> Projects <em>9</em></a>
       <a class="nav-item" href="#projects" data-nav="tasks"><span aria-hidden="true">☑</span> Tasks</a>
       <a class="nav-item" href="#projects" data-nav="deployments"><span aria-hidden="true">➤</span> Deployments</a>
-      <a class="nav-item" href="#projects" data-nav="domains"><span aria-hidden="true">◎</span> Domains</a>
+      <a class="nav-item" href="#projects" data-nav="domains"><span aria-hidden="true">◎</span> Live links</a>
       <a class="nav-item" href="#documents" data-nav="documents"><span aria-hidden="true">▤</span> Business</a>
       <a class="nav-item" href="#activity" data-nav="activity"><span aria-hidden="true">⌁</span> Activity</a>
       <a class="nav-item" href="#settings" data-nav="settings"><span aria-hidden="true">⚙</span> Rules</a>
@@ -49,7 +49,7 @@
       <div class="head-actions">
         <label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Search projects..." aria-label="Search projects"><kbd>⌘K</kbd></label>
         <button class="icon-btn" id="notify-btn" type="button" aria-label="Notifications">♧<i></i></button>
-        <button class="primary-btn" id="new-project-btn" type="button">How to add a project</button>
+        <a class="primary-btn" href="docs/UPDATE-GUIDE.md">How to add a project</a>
         <span class="profile-avatar" title="Owner" aria-label="Owner profile">O</span><div class="date-pill"><span aria-hidden="true">▦</span><span>Last updated</span><strong id="last-updated">—</strong></div>
       </div>
     </header>
@@ -61,7 +61,7 @@
         <small id="overall-note">across 9 projects</small>
       </div>
       <div class="stat"><span class="stat-label">Active projects</span><strong>9</strong><small>2 in final review</small></div>
-      <div class="stat"><span class="stat-label">Live links</span><strong id="deployed-count">—</strong><small><i class="dot green"></i><span id="deployed-note">live links verified</span></small></div>
+      <div class="stat"><span class="stat-label">Live links</span><strong id="deployed-count">—</strong><small><i class="dot green"></i><span id="deployed-note">live links listed</span></small></div>
       <div class="stat" id="pending"><span class="stat-label">Pending from owner</span><strong id="pending-count">—</strong><small><i class="dot amber"></i>waiting on your input</small></div>
       <div class="stat"><span class="stat-label">Last sync</span><strong class="sync-title">GitHub · Pages</strong><small><i class="dot green"></i>Stored timestamp</small><small id="updated-at">—</small></div>
     </section>
@@ -69,12 +69,12 @@
     <div class="toolbar" id="projects">
       <div class="filters" role="group" aria-label="Filter projects">
         <button class="filter active" aria-pressed="true" data-filter="all" type="button">All (9)</button>
-        <button class="filter" data-filter="progress" type="button">In progress</button>
-        <button class="filter" data-filter="near" type="button">Near launch</button>
-        <button class="filter" data-filter="daily" type="button">Daily</button>
-        <button class="filter" data-filter="action" type="button">Needs action</button>
+        <button class="filter" aria-pressed="false" data-filter="progress" type="button">In progress</button>
+        <button class="filter" aria-pressed="false" data-filter="near" type="button">Near launch</button>
+        <button class="filter" aria-pressed="false" data-filter="daily" type="button">Daily</button>
+        <button class="filter" aria-pressed="false" data-filter="action" type="button">Needs action</button>
       </div>
-      <div class="sort"><button class="sort-btn" id="sort-btn" type="button">Project order ⇅</button><span class="view-btns"><button class="active" id="grid-btn" type="button" aria-label="Grid view">▦</button><button id="list-btn" type="button" aria-label="List view">☰</button></span></div>
+      <div class="sort"><button class="sort-btn" id="sort-btn" type="button">Project order ⇅</button><span class="view-btns"><button class="active" aria-pressed="true" id="grid-btn" type="button" aria-label="Grid view">▦</button><button aria-pressed="false" id="list-btn" type="button" aria-label="List view">☰</button></span></div>
     </div>
 
     <section class="grid" id="project-grid" aria-label="Projects"><p class="loading-note">Loading projects…</p></section>
@@ -86,7 +86,7 @@
     </section>
     <footer class="footer" id="activity">
       <span id="footer-note">Last full audit — · 9 projects checked</span>
-      <span>● Control Room v3.1.0</span>
+      <span>● Control Room v3.2.0</span>
     </footer>
   </main>
 </div>
