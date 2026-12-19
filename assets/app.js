@@ -100,7 +100,7 @@ document.getElementById("grid-btn")?.addEventListener("click",()=>{document.getE
 document.getElementById("list-btn")?.addEventListener("click",()=>{document.getElementById("project-grid").classList.add("list-view");document.getElementById("list-btn").classList.add("active");document.getElementById("list-btn").setAttribute("aria-pressed","true");document.getElementById("grid-btn").classList.remove("active");document.getElementById("grid-btn").setAttribute("aria-pressed","false");});
 document.getElementById("notify-btn")?.addEventListener("click",()=>{const n=allProjects.filter(p=>p.needsAction).length;toast(n+" projects need your input — filtered below");setFilter("action");document.getElementById("projects").scrollIntoView({behavior:"smooth"});});
 document.querySelectorAll("[data-nav]").forEach(a=>a.addEventListener("click",e=>{
- document.querySelectorAll("[data-nav]").forEach(x=>x.classList.toggle("active",x===a));
+ document.querySelectorAll("[data-nav]").forEach(x=>{x.classList.toggle("active",x===a);if(x===a)x.setAttribute("aria-current","true");else x.removeAttribute("aria-current");});
  const act=a.dataset.nav;
  if(act==="tasks"){setFilter("action");}
  else if(act==="deployments"){setFilter("near");}

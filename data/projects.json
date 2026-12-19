@@ -163,7 +163,7 @@
       "reviewStatus": "Review in progress — internal 82/100, overall 62/100, loop continuing"
     },
     {
-      "domain": "Buy after client approval",
+      "domain": "Domain future only",
       "envTemplate": "env-templates/wildhub.env.example",
       "latest": 99,
       "live": "https://varunjakkampudi-tech.github.io/wildhub-gym-website/",
@@ -178,7 +178,7 @@
       "color": "#12805c",
       "updated": "Updated today",
       "liveLabel": "Preview live",
-      "domainShort": "Buy after approval",
+      "domainShort": "Domain future only",
       "daily": false,
       "breakdown": {
         "frontend": 100,
@@ -291,7 +291,7 @@
       "needsAction": false
     }
   ],
-  "updated_at_ist": "2026-12-19 18:01 IST",
+  "updated_at_ist": "2026-12-19 18:03 IST",
   "business": [
     {
       "name": "Website Business Leads",
