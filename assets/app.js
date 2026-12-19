@@ -134,3 +134,6 @@ document.getElementById("detail-overlay").addEventListener("keydown",e=>{if(e.ke
 if(!/Mac|iPhone|iPad/.test(navigator.platform))document.querySelector(".search kbd").textContent="Ctrl+K";
 
 document.getElementById("project-grid").addEventListener("click",e=>{const b=e.target.closest("[data-detail]");if(b){lastFocused=b;openDetail(b.dataset.detail);}});
+
+// initial hash
+setTimeout(()=>{if(location.hash==="#business")document.getElementById("business")?.scrollIntoView();},300);
