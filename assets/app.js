@@ -14,7 +14,7 @@ const score=scored?`<div class="score-row"><div><small>Previous</small><strong>$
 :`<div class="score-row"><div><small>Yesterday</small><strong>Daily</strong></div><span class="arrow">→</span><div><small>Latest</small><strong>5 PM</strong></div><span class="change">▲ live</span></div>
 <div class="bar-row"><div class="bar"><span style="width:100%"></span></div><b>Daily</b></div>`;
 const nonePending=/^none/i.test(p.pending);
-const compact=`<div class="compact-row"><span class="compact-dot" style="background:${esc(p.color)}"></span><div class="compact-main"><strong>${esc(p.name)}</strong><small>${esc(p.subtitle)} · ${esc(p.domainShort)}</small><div class="bar"><span style="width:${scored?p.latest:100}%"></span></div></div><div class="compact-score"><strong>${scored?p.latest+"%":"Daily"}</strong><small>${scored?"prev "+p.previous+"%":"5 PM IST"}</small></div><span class="compact-chevron">›</span></div>`;
+const compact=`<div class="compact-row"><span class="compact-dot" style="background:${esc(p.color)}">${esc(p.icon)}</span><div class="compact-main"><strong>${esc(p.name)}</strong><small>${esc(p.subtitle)} · ${esc(p.domainShort)}</small><div class="bar"><span style="width:${scored?p.latest:100}%"></span></div></div><div class="compact-score"><strong>${scored?p.latest+"%":"Daily"}</strong><small>${scored?"prev "+p.previous+"%":"5 PM IST"}</small></div><span class="compact-chevron">›</span></div>`;
 return `<article class="card project" data-name="${esc(p.name.toLowerCase())}" data-project="${esc(p.name)}" tabindex="0" role="button" aria-label="Open ${esc(p.name)} details">${compact}<div class="card-detail">
 <div class="project-head"><span class="proj-icon" style="background:${esc(p.color)}">${esc(p.icon)}</span><div><h2>${esc(p.name)}${p.daily?'<span class="daily-badge">DAILY</span>':""}</h2><small>${esc(p.subtitle)}</small></div><span class="updated">${esc(p.updated)}</span><span class="dots">···</span></div>
 ${score}
@@ -44,7 +44,7 @@ document.getElementById("overall-value").textContent=avg+"%";
 document.getElementById("overall-bar").style.width=avg+"%";
 document.getElementById("overall-bar-label").textContent=avg+"%";
 document.getElementById("overall-bar-wrap").setAttribute("aria-valuenow",avg);
-document.getElementById("overall-note").innerHTML=`across 9 projects &nbsp;<span class="change">▲ ${(avg-prevAvg).toFixed(1)}% vs previous</span>`;
+document.getElementById("overall-note").innerHTML=`across 9 projects &nbsp;<span class="change">${avg>=prevAvg?"▲":"▼"} ${Math.abs(avg-prevAvg).toFixed(1)}% vs previous</span>`;
 document.getElementById("deployed-count").textContent=data.projects.filter(p=>p.live).length;
 document.getElementById("pending-count").textContent=data.projects.filter(p=>!/^none/i.test(p.pending)).length;
 render();const dq=new URLSearchParams(location.search).get("project");if(dq)openDetail(dq);document.getElementById("project-grid").addEventListener("click",e=>{const row=e.target.closest(".compact-row");if(row)row.parentElement.classList.toggle("open");});}).catch(()=>{document.getElementById("load-error").hidden=false;});
