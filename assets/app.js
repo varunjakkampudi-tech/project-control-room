@@ -15,7 +15,7 @@ const compact=`<div class="compact-row"><span class="compact-dot" style="backgro
 return `<article class="card project" data-name="${esc(p.name.toLowerCase())}" data-project="${esc(p.name)}" tabindex="0" role="button" aria-label="Open ${esc(p.name)} details">${compact}<div class="card-detail">
 <div class="project-head"><span class="proj-icon" style="background:${esc(p.color)}">${esc(p.icon)}</span><div><h2>${esc(p.name)}${p.daily?'<span class="daily-badge">DAILY</span>':""}</h2><small>${esc(p.subtitle)}</small></div><span class="updated">${esc(p.updated)}</span><span class="dots">···</span></div>
 ${score}
-<div class="meta">${metaLink("◉ GitHub",p.repo,p.repo?"main · synced":"—",p.repo?"green":"gray")}${metaLink("○ Live",p.live,p.liveLabel,p.live?"green":"amber")}${metaLink("↗ Domain",p.live,p.domainShort,p.live?"green":"gray")}</div>
+<div class="meta">${metaLink("◉ GitHub",p.repo,p.repo?"main · synced":"—",p.repo?"green":"gray")}${metaLink("○ Live",p.live,p.liveLabel,p.live?"green":"amber")}${metaLink("↗ Domain",null,p.domainShort,"gray")}</div>
 <div class="pending-strip${nonePending?" none":""}">${nonePending?"✓ <b>Nothing pending</b>":`♙ Pending from owner: <b>${esc(p.pending)}</b>`}</div>
 <div class="card-actions"><a class="btn" href="${esc(p.testPack)}" download>⇩ Download test pack</a><a class="btn" href="${esc(p.envTemplate)}" download>&lt;/&gt; Env template</a></div>
 </div></article>`;}
@@ -97,7 +97,6 @@ function applySort(){const g=document.getElementById("project-grid");const cards
 document.getElementById("sort-btn")?.addEventListener("click",e=>{sortByProgress=!sortByProgress;e.currentTarget.textContent=(sortByProgress?"Sorted by progress":"Project order")+" ⇅";applySort();toast(sortByProgress?"Sorted by latest progress":"Project order restored");});
 document.getElementById("grid-btn")?.addEventListener("click",()=>{document.getElementById("project-grid").classList.remove("list-view");document.getElementById("grid-btn").classList.add("active");document.getElementById("list-btn").classList.remove("active");});
 document.getElementById("list-btn")?.addEventListener("click",()=>{document.getElementById("project-grid").classList.add("list-view");document.getElementById("list-btn").classList.add("active");document.getElementById("grid-btn").classList.remove("active");});
-document.getElementById("range-btn")?.addEventListener("click",e=>{const wk=e.currentTarget.textContent.includes("week");e.currentTarget.innerHTML=(wk?"This month":"This week")+' <span aria-hidden="true">⌄</span>';toast(wk?"Showing this month":"Showing this week");});
 document.getElementById("notify-btn")?.addEventListener("click",()=>{const n=allProjects.filter(p=>p.needsAction).length;toast(n+" projects need your input — filtered below");setFilter("action");document.getElementById("projects").scrollIntoView({behavior:"smooth"});});
 document.getElementById("new-project-btn")?.addEventListener("click",()=>toast("Projects are added in data/projects.json — see docs/UPDATE-GUIDE.md"));
 document.querySelectorAll("[data-nav]").forEach(a=>a.addEventListener("click",e=>{
@@ -107,9 +106,9 @@ document.querySelectorAll("[data-nav]").forEach(a=>a.addEventListener("click",e=
  else if(act==="deployments"){setFilter("near");}
  else if(act==="projects"||act==="overview"){setFilter("all");}
  else if(act==="domains"){setFilter("all");toast("Domain status is on each project card and detail");}
- else if(act==="documents"){toast("Test packs and env templates download from each project");}
- else if(act==="activity"){toast("Latest audit: "+(document.querySelector(".footer")?.textContent||""));}
- else if(act==="settings"){toast("Theme: Option 2 desktop · Mobile Option 2 · IST");}
+ else if(act==="documents"){document.getElementById("business").scrollIntoView({behavior:"smooth"});}
+ else if(act==="activity"){setFilter("action");document.getElementById("projects").scrollIntoView({behavior:"smooth"});}
+ else if(act==="settings"){document.getElementById("business").scrollIntoView({behavior:"smooth"});toast("Rules & gates are in Business & operations");}
 }));
 document.addEventListener("keydown",e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==="k"){e.preventDefault();document.getElementById("search")?.focus();}});
 

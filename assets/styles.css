@@ -139,3 +139,10 @@ html{scroll-behavior:smooth}
 :root{--faint:#667085;--muted:#475467}
 .detail-close{width:44px;height:44px}
 .updated,.footer{color:#475467}
+@media(max-width:620px){
+ .stats .stat{display:flex}
+ .stats{grid-template-columns:1fr 1fr;gap:14px}
+ .stats .overall-stat{grid-column:1/-1}
+ .main{padding-bottom:120px}
+ .business{padding-bottom:30px}
+}
