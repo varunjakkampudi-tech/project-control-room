@@ -323,5 +323,6 @@
       "pending": "Legal self-approvals, local-machine tests, spending approvals at gates.",
       "downloadNote": ""
     }
-  ]
+  ],
+  "controlRoomReviewSession": "https://chatgpt.com/c/6b2639e0-3d84-83ee-a6e0-fa21d60a62f1"
 }
