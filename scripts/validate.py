@@ -43,6 +43,10 @@ for f in ROOT.rglob("*"):
             if re.search(pat, text):
                 errors.append(f"possible secret pattern in {f.relative_to(ROOT)}")
 
+assert all("needsAction" in p for p in projects), "needsAction missing"
+assert sum(1 for p in projects if isinstance(p.get("latest"),(int,float)))==8, "scored count"
 if errors:
-    print("FAIL"); [print(" -", e) for e in errors]; sys.exit(1)
+    print("FAIL")
+    for e in errors: print(" -", e)
+    sys.exit(1)
 print(f"PASS: {len(projects)} projects, links OK, env templates blank, no secret patterns")
