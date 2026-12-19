@@ -12,12 +12,12 @@ const score=scored?`<div class="score-row"><div><small>Previous</small><strong>$
 <div class="bar-row"><div class="bar"><span style="width:100%"></span></div><b>Daily</b></div>`;
 const nonePending=/^none/i.test(p.pending);
 const compact=`<div class="compact-row"><span class="compact-dot" style="background:${esc(p.color)}">${esc(p.icon)}</span><div class="compact-main"><strong>${esc(p.name)}</strong><small>${esc(p.subtitle)} · ${esc(p.domainShort)}</small><div class="bar"><span style="width:${scored?p.latest:100}%"></span></div></div><div class="compact-score"><strong>${scored?p.latest+"%":"Daily"}</strong><small>${scored?"prev "+p.previous+"%":"5 PM IST"}</small></div><span class="compact-chevron">›</span></div>`;
-return `<article class="card project" data-name="${esc(p.name.toLowerCase())}" data-project="${esc(p.name)}" tabindex="0" role="button" aria-label="Open ${esc(p.name)} details">${compact}<div class="card-detail">
+return `<article class="card project" data-name="${esc(p.name.toLowerCase())}" data-project="${esc(p.name)}">${compact}<div class="card-detail">
 <div class="project-head"><span class="proj-icon" style="background:${esc(p.color)}">${esc(p.icon)}</span><div><h2>${esc(p.name)}${p.daily?'<span class="daily-badge">DAILY</span>':""}</h2><small>${esc(p.subtitle)}</small></div><span class="updated">${esc(p.updated)}</span><span class="dots">···</span></div>
 ${score}
 <div class="meta">${metaLink("◉ GitHub",p.repo,p.repo?"main · synced":"—",p.repo?"green":"gray")}${metaLink("○ Live",p.live,p.liveLabel,p.live?"green":"amber")}${metaLink("↗ Domain",null,p.domainShort,"gray")}</div>
 <div class="pending-strip${nonePending?" none":""}">${nonePending?"✓ <b>Nothing pending</b>":`♙ Pending from owner: <b>${esc(p.pending)}</b>`}</div>
-<div class="card-actions"><a class="btn" href="${esc(p.testPack)}" download>⇩ Download test pack</a><a class="btn" href="${esc(p.envTemplate)}" download>&lt;/&gt; Env template</a></div>
+<div class="card-actions"><button class="btn detail-btn" type="button" data-detail="${esc(p.name)}">Details</button><a class="btn" href="${esc(p.testPack)}" download>⇩ Download test pack</a><a class="btn" href="${esc(p.envTemplate)}" download>&lt;/&gt; Env template</a></div>
 </div></article>`;}
 function render(){const q=document.getElementById("search").value.trim().toLowerCase();
 const list=allProjects.filter(p=>{
@@ -71,7 +71,7 @@ ${breakdownRow("Features",b.features)}
 <div><small>Pending from owner</small><span>${esc(p.pending)}</span></div>
 </div>
 <h3>Evidence</h3><p class="evidence">${esc(b.evidence||"")}</p>
-<div class="card-actions"><a class="btn" href="${esc(p.testPack)}" download>⇩ Download test pack</a><a class="btn" href="${esc(p.envTemplate)}" download>&lt;/&gt; Env template</a></div>`;
+<div class="card-actions"><button class="btn detail-btn" type="button" data-detail="${esc(p.name)}">Details</button><a class="btn" href="${esc(p.testPack)}" download>⇩ Download test pack</a><a class="btn" href="${esc(p.envTemplate)}" download>&lt;/&gt; Env template</a></div>`;
 const o=document.getElementById("detail-overlay");o.hidden=false;document.body.style.overflow="hidden";document.getElementById("detail-close").focus();}
 function closeDetail(){document.getElementById("detail-overlay").hidden=true;document.body.style.overflow="";if(lastFocused)lastFocused.focus();}
 document.getElementById("detail-close").addEventListener("click",closeDetail);
@@ -132,3 +132,5 @@ ${b.downloadNote?`<small class="biz-note">${esc(b.downloadNote)}</small>`:""}
 document.getElementById("detail-overlay").addEventListener("keydown",e=>{if(e.key!=="Tab")return;const f=[...e.currentTarget.querySelectorAll("a,button")].filter(el=>el.offsetParent!==null);if(!f.length)return;const first=f[0],last=f[f.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}});
 
 if(!/Mac|iPhone|iPad/.test(navigator.platform))document.querySelector(".search kbd").textContent="Ctrl+K";
+
+document.getElementById("project-grid").addEventListener("click",e=>{const b=e.target.closest("[data-detail]");if(b)openDetail(b.dataset.detail);});
