@@ -103,10 +103,10 @@
       "latest": 60,
       "live": "https://lensmate.tech/",
       "name": "LensMate",
-      "pending": "Hardware timing update; local-machine test",
+      "pending": "Hardware purchase/assembly when owner updates; local test",
       "previous": 70,
       "repo": "https://github.com/varunjakkampudi-tech/lensmate-ai-spectacles",
-      "status": "In progress — restated, hardware pending",
+      "status": "ChatGPT APPROVE — internal 100% without hardware",
       "testPack": "test-packs/lensmate-local-test-pack.md",
       "subtitle": "AI spectacles · Private audio",
       "icon": "◉",
@@ -125,7 +125,7 @@
         "evidence": "Measured restatement: ~60% full physical readiness; internal software/firmware essentially complete, 346/346, CI green; no glasses yet; queued for review after Training+WILDHUB 99% and owner recheck"
       },
       "reviewSession": "https://chatgpt.com/c/6b22fedf-60f0-83ee-8d4f-74f456daba86",
-      "reviewScore": null,
+      "reviewScore": 100,
       "differentiation": "Private AI spectacles: deliberate capture only, no capture light, mic mute, private audio, owner-controlled memory.",
       "needsAction": true
     },
@@ -291,7 +291,7 @@
       "needsAction": false
     }
   ],
-  "updated_at_ist": "2026-12-19 16:45 IST",
+  "updated_at_ist": "2026-12-19 16:47 IST",
   "business": [
     {
       "name": "Website Business Leads",
@@ -317,7 +317,7 @@
       "name": "Konic Salon",
       "icon": "✂",
       "color": "#be185d",
-      "status": "Review FAIL — internal 81.8/100, overall 75.8/100, fixes in progress",
+      "status": "Review internal 87.5/100, overall 82.5/100 — fixes in progress",
       "detail": "Live: https://varunjakkampudi-tech.github.io/konic-salon-system/ — repo public, 2 branches, release v1.1.0. ChatGPT strict review (visual desktop/tablet/mobile) did not approve; previous 99 not confirmed.",
       "detail2": "Fixes: owner approval, header/hero wrapping, enquiry wording, privacy notice, responsive visual QA, branch-protection gating, imagery, repo description/version, a11y/visual tests, Lighthouse, listing/Search Console. Session: https://chatgpt.com/c/6b2639e0-3d84-83ee-a6e0-fa21d60a62f1",
       "pending": "Owner approval content/images; fix loop to internal 100/overall 99; client/domain after.",
