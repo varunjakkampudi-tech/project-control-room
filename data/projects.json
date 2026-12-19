@@ -4,13 +4,13 @@
     {
       "domain": "oraone.in — active",
       "envTemplate": "env-templates/oraone.env.example",
-      "latest": 86,
+      "latest": 62,
       "live": null,
       "name": "OraOne",
       "pending": "Legal pack self-approval; local-machine test",
-      "previous": 85,
+      "previous": 86,
       "repo": "https://github.com/varunjakkampudi-tech/OraOne",
-      "status": "In progress — provider/CI finish",
+      "status": "In progress — restated after evidence review",
       "testPack": "test-packs/oraone-local-test-pack.md",
       "subtitle": "AI chat platform · Business automation",
       "icon": "O",
@@ -26,25 +26,25 @@
         "uiTablet": 87,
         "uiDesktop": 90,
         "features": 84,
-        "evidence": "338 web tests; 1,726 backend tests; provider verification; CI/provider finish pending"
+        "evidence": "Measured restatement: ~62% production-ready / ~78% code-complete; 21 blockers; local fixes unpushed pending reconciliation approval"
       }
     },
     {
       "domain": "careerscope.tech — active, expires 2027-09-18",
       "envTemplate": "env-templates/careerscope.env.example",
       "latest": 42,
-      "live": null,
+      "live": "https://careerscope.tech/",
       "name": "CareerScope",
       "pending": "Legal pack self-approval; local-machine test",
       "previous": 42,
       "repo": "https://github.com/varunjakkampudi-tech/careerscope",
-      "status": "In progress — all 22 stages",
+      "status": "In progress — all 22 stages; frontend preview live",
       "testPack": "test-packs/careerscope-local-test-pack.md",
       "subtitle": "Job platform · AI resumes",
       "icon": "C",
       "color": "#bcd6f7",
       "updated": "Updated today",
-      "liveLabel": "Preview pending",
+      "liveLabel": "Preview live",
       "domainShort": "careerscope.tech",
       "daily": false,
       "breakdown": {
@@ -54,19 +54,19 @@
         "uiTablet": 53,
         "uiDesktop": 58,
         "features": 42,
-        "evidence": "60/328 checklist verified; Stages 1-4 50/57; all-stage work in progress"
+        "evidence": "Estimate ~42%; verified 60/328, Stages 1-4 50/57; frontend preview live, registration disabled; CI fix queued"
       }
     },
     {
       "domain": "Not purchased — buy after all projects done",
       "envTemplate": "env-templates/fixhub24.env.example",
-      "latest": 82,
+      "latest": 70,
       "live": null,
       "name": "FixHub24",
       "pending": "One GST for all businesses (planned); sales-person hiring approval later; local-machine test",
-      "previous": 80,
+      "previous": 82,
       "repo": "https://github.com/varunjakkampudi-tech/FixHub24",
-      "status": "Ready to move — external launch steps",
+      "status": "In progress — restated, launch NO-GO",
       "testPack": "test-packs/fixhub24-local-test-pack.md",
       "subtitle": "Home services · Marketplace",
       "icon": "⚒",
@@ -82,25 +82,25 @@
         "uiTablet": 87,
         "uiDesktop": 90,
         "features": 82,
-        "evidence": "751 tests; CI green; merchant/GST/domain launch steps pending"
+        "evidence": "Measured restatement: ~70% deployment-ready, 0% launch-ready; Phase 01 open, gates 0/6; UI/Pages batch local unpushed"
       }
     },
     {
       "domain": "lensmate.tech — active, expires 2027-10-20",
       "envTemplate": "env-templates/lensmate.env.example",
-      "latest": 70,
-      "live": null,
+      "latest": 60,
+      "live": "https://lensmate.tech/",
       "name": "LensMate",
       "pending": "Hardware timing update; local-machine test",
-      "previous": 67,
+      "previous": 70,
       "repo": "https://github.com/varunjakkampudi-tech/lensmate-ai-spectacles",
-      "status": "Internal complete — hardware pending",
+      "status": "In progress — restated, hardware pending",
       "testPack": "test-packs/lensmate-local-test-pack.md",
       "subtitle": "AI spectacles · Private audio",
       "icon": "◉",
       "color": "#7c3aed",
       "updated": "Updated today",
-      "liveLabel": "Preview pending",
+      "liveLabel": "Preview live",
       "domainShort": "lensmate.tech",
       "daily": false,
       "breakdown": {
@@ -110,7 +110,7 @@
         "uiTablet": 80,
         "uiDesktop": 84,
         "features": 70,
-        "evidence": "344/344 tests; internal complete without hardware; physical acceptance pending"
+        "evidence": "Measured restatement: ~60% full physical readiness; internal software/firmware essentially complete, 346/346, CI green; no glasses yet"
       }
     },
     {
@@ -254,5 +254,5 @@
       }
     }
   ],
-  "updated_at_ist": "2026-12-19 00:56 IST"
+  "updated_at_ist": "2026-12-19 07:08 IST"
 }
