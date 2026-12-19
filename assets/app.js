@@ -29,7 +29,7 @@ if(activeFilter==="action")return !!p.needsAction;
 return true;});
 document.getElementById("project-grid").innerHTML=list.length?list.map(card).join(""):'<p class="empty">No projects match.</p>';}
 document.getElementById("search").addEventListener("input",render);
-document.querySelectorAll(".filter").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".filter").forEach(x=>x.classList.remove("active"));b.classList.add("active");activeFilter=b.dataset.filter;render();}));
+document.querySelectorAll(".filter").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".filter").forEach(x=>{x.classList.remove("active");x.setAttribute("aria-pressed","false");});b.classList.add("active");b.setAttribute("aria-pressed","true");activeFilter=b.dataset.filter;render();}));
 fetch("data/projects.json").then(r=>{if(!r.ok)throw new Error(r.status);return r.json();}).then(data=>{
 allProjects=data.projects;document.getElementById("last-updated").textContent=data.updated_at_ist||"—";
 document.getElementById("updated-at").textContent=data.updated_at_ist;
@@ -67,7 +67,7 @@ ${breakdownRow("Features",b.features)}
 <div><small>Live / preview</small>${p.live?`<a href="${esc(p.live)}" target="_blank" rel="noopener">${esc(p.liveLabel)} — open</a>`:esc(p.liveLabel)}</div>
 <div><small>Domain</small><span>${esc(p.domain)}</span></div>
 <div><small>ChatGPT / Codex review session</small>${p.reviewSession?`<a href="${esc(p.reviewSession)}" target="_blank" rel="noopener">Open review session</a>`:"<span>Starts at 92% production-ready</span>"}</div>
-<div><small>ChatGPT review score (target ≥96/100)</small><span>${p.reviewScore?p.reviewScore+"/100":"Not reviewed yet — gate at 92%"}</span></div>
+<div><small>ChatGPT review score (target ≥96/100)</small><span>${p.reviewScore?p.reviewScore+"/100":(p.reviewStatus||"Not reviewed yet — gate at 92%")}</span></div>
 <div><small>Pending from owner</small><span>${esc(p.pending)}</span></div>
 </div>
 <h3>Evidence</h3><p class="evidence">${esc(b.evidence||"")}</p>
@@ -130,3 +130,5 @@ ${b.downloadNote?`<small class="biz-note">${esc(b.downloadNote)}</small>`:""}
 </article>`).join("");}
 
 document.getElementById("detail-overlay").addEventListener("keydown",e=>{if(e.key!=="Tab")return;const f=[...e.currentTarget.querySelectorAll("a,button")].filter(el=>el.offsetParent!==null);if(!f.length)return;const first=f[0],last=f[f.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}});
+
+if(!/Mac|iPhone|iPad/.test(navigator.platform))document.querySelector(".search kbd").textContent="Ctrl+K";
