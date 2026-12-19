@@ -4,6 +4,9 @@
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let allProjects=[],activeFilter="all";
 function metaLink(label,href,text,dot){const inner=`<small>${label}</small><span><i class="dot ${dot}"></i>${esc(text)}</span>`;return href?`<a href="${esc(href)}" target="_blank" rel="noopener">${inner}</a>`:`<div>${inner}</div>`;}
+
+const ICON_PATHS={OraOne:'M4 5h16v11H8l-4 4z',CareerScope:'M4 7h16v13H4zM9 7V5h6v2',FixHub24:'M14 7a4 4 0 1 0-5 5L4 17l3 3 5-5a4 4 0 0 0 5-5l-3 3-3-1-1-3z',LensMate:'M3 10h7l2 3 2-3h7v6h-7l-2-3-2 3H3z',Training:'M4 5h13a3 3 0 0 1 3 3v11H7a3 3 0 0 1-3-3zM4 16a3 3 0 0 1 3-3h13',WILDHUB:'M6 9v6M3 11v2M18 9v6M21 11v2M6 12h12',ValueMela:'M5 8h14l-1 12H6zM9 8a3 3 0 0 1 6 0',Jobs:'M4 8h16v11H4zM9 8V6h6v2M4 13h16','AI World 360':'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18'};
+function iconSvg(name){const d=ICON_PATHS[name]||'M5 5h14v14H5z';return `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`}
 function card(p){const scored=typeof p.latest==="number";const change=scored&&typeof p.previous==="number"?p.latest-p.previous:null;
 const changeHtml=change===null?"":`<span class="change${change===0?" flat":""}">${change>0?"▲ "+change+"%":change===0?"■ 0%":"▼ "+Math.abs(change)+"%"}</span>`;
 const score=scored?`<div class="score-row"><div><small>Previous</small><strong>${p.previous}%</strong></div><span class="arrow">→</span><div><small>Latest</small><strong>${p.latest}%</strong></div>${changeHtml}</div>
@@ -11,9 +14,9 @@ const score=scored?`<div class="score-row"><div><small>Previous</small><strong>$
 :`<div class="score-row"><div><small>Yesterday</small><strong>Daily</strong></div><span class="arrow">→</span><div><small>Latest</small><strong>5 PM</strong></div><span class="change">▲ live</span></div>
 <div class="bar-row"><div class="bar"><span style="width:100%"></span></div><b>Daily</b></div>`;
 const nonePending=/^none/i.test(p.pending);
-const compact=`<button type="button" class="compact-row" aria-expanded="false" aria-controls="detail-${esc(p.name.toLowerCase().replace(/[^a-z0-9]+/g,"-"))}"><span class="compact-dot" style="background:${esc(p.color)}">${esc(p.icon)}</span><div class="compact-main"><strong>${esc(p.name)}</strong><small>${esc(p.subtitle)} · ${esc(p.domainShort)}</small><div class="bar"><span style="width:${scored?p.latest:100}%"></span></div></div><div class="compact-score"><strong>${scored?p.latest+"%":"Daily"}</strong><small>${scored?"prev "+p.previous+"%":"5 PM IST"}</small></div><span class="compact-chevron">›</span></button>`;
+const compact=`<button type="button" class="compact-row" aria-expanded="false" aria-controls="detail-${esc(p.name.toLowerCase().replace(/[^a-z0-9]+/g,"-"))}"><span class="compact-dot" style="background:${esc(p.color)}">${iconSvg(p.name)}</span><div class="compact-main"><strong>${esc(p.name)}</strong><small>${esc(p.subtitle)} · ${esc(p.domainShort)}</small><div class="bar"><span style="width:${scored?p.latest:100}%"></span></div></div><div class="compact-score"><strong>${scored?p.latest+"%":"Daily"}</strong><small>${scored?"prev "+p.previous+"%":"5 PM IST"}</small></div><span class="compact-chevron">›</span></button>`;
 return `<article class="card project" data-name="${esc(p.name.toLowerCase().replace(/[^a-z0-9]+/g,"-"))}" data-project="${esc(p.name)}">${compact}<div class="card-detail" role="region" aria-label="${esc(p.name)} details" id="detail-${esc(p.name.toLowerCase().replace(/[^a-z0-9]+/g,"-"))}">
-<div class="project-head"><span class="proj-icon" style="background:${esc(p.color)}">${esc(p.icon)}</span><div><h2>${esc(p.name)}${p.daily?'<span class="daily-badge">DAILY</span>':""}</h2><small>${esc(p.subtitle)}</small></div><span class="updated">${esc(p.updated)}</span></div>
+<div class="project-head"><span class="proj-icon" style="background:${esc(p.color)}">${iconSvg(p.name)}</span><div><h2>${esc(p.name)}${p.daily?'<span class="daily-badge">DAILY</span>':""}</h2><small>${esc(p.subtitle)}</small></div><span class="updated">${esc(p.updated)}</span></div>
 ${score}
 <div class="meta">${metaLink("◉ GitHub",p.repo,p.repo?"main · synced":"—",p.repo?"green":"gray")}${metaLink("○ Live",p.live,p.liveLabel,p.live?"green":"amber")}${metaLink("↗ Domain",null,p.domainShort,"gray")}</div>
 <div class="pending-strip${nonePending?" none":""}">${nonePending?"✓ <b>Nothing pending</b>":`♙ Pending from owner: <b>${esc(p.pending)}</b>`}</div>
@@ -52,7 +55,7 @@ function breakdownRow(label,v){return `<div class="bd-row"><span>${label}</span>
 let lastFocused=null;
 function openDetail(name){if(!lastFocused||lastFocused===document.body)lastFocused=document.activeElement;const p=allProjects.find(x=>x.name===name);if(!p)return;const b=p.breakdown||{};
 document.getElementById("detail-content").innerHTML=`
-<div class="project-head"><span class="proj-icon" style="background:${esc(p.color)}">${esc(p.icon)}</span><div><h2 id="detail-title">${esc(p.name)}</h2><small>${esc(p.subtitle)}</small></div><span class="updated">${esc(p.updated)}</span></div>
+<div class="project-head"><span class="proj-icon" style="background:${esc(p.color)}">${iconSvg(p.name)}</span><div><h2 id="detail-title">${esc(p.name)}</h2><small>${esc(p.subtitle)}</small></div><span class="updated">${esc(p.updated)}</span></div>
 <div class="detail-score"><div><small>Previous</small><strong>${pct(p.previous)}</strong></div><span class="arrow">→</span><div><small>Latest</small><strong>${pct(p.latest)}</strong></div><span class="status-pill">${esc(p.status)}</span></div>
 <h3>Why it wins</h3><p class="evidence">${esc(p.differentiation||"")}</p>
 <h3>Implementation breakdown</h3>
@@ -123,7 +126,7 @@ document.querySelectorAll("[data-mnav]").forEach(a=>a.addEventListener("click",e
 
 function renderBusiness(items){const g=document.getElementById("business-grid");if(!g)return;
 g.innerHTML=items.map(b=>`<article class="card business-card">
-<div class="project-head"><span class="proj-icon" style="background:${esc(b.color)}">${esc(b.icon)}</span><div><strong>${esc(b.name)}</strong><small>${esc(b.status)}</small></div></div>
+<div class="project-head"><span class="proj-icon" style="background:${esc(b.color)}">${iconSvg(b.name)}</span><div><strong>${esc(b.name)}</strong><small>${esc(b.status)}</small></div></div>
 <p>${esc(b.detail)}</p><p>${esc(b.detail2)}</p>
 <div class="pending-strip">⚠ Pending: <strong>${esc(b.pending)}</strong></div>
 ${b.downloadNote?`<small class="biz-note">${esc(b.downloadNote)}</small>`:""}

@@ -160,3 +160,4 @@ html,body{overflow-x:hidden}
 .card-actions{flex-wrap:wrap}
 .card-actions .btn{flex:1 1 auto;text-align:center}
 .business-card{padding:20px}
+.proj-icon,.compact-dot{display:inline-flex;align-items:center;justify-content:center}
