@@ -16,4 +16,11 @@ for(const w of [1440,834,768,430,390,360,320]){
  console.log('PASS width',w);
  await page.close();
 }
+const page=await browser.newPage({viewport:{width:390,height:844}});
+await page.goto(`http://127.0.0.1:${port}/#business`,{waitUntil:'networkidle'}); await page.waitForTimeout(600);
+const hashY=await page.evaluate(()=>scrollY); if(hashY<100)throw new Error('hash business scroll '+hashY);
+await page.goto(`http://127.0.0.1:${port}/`,{waitUntil:'networkidle'});
+await page.locator('[data-detail]').first().click(); await page.keyboard.press('Escape');
+console.log('PASS hash and dialog');
 await browser.close(); server.close(); console.log('PASS browser-driven responsive tests');
+// extra assertions appended marker
