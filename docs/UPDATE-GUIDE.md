@@ -64,3 +64,10 @@ green CI, no secrets in public repos. 92% gate review happens in a renamed
 Codex cloud session per project (luna 6 light where available), given repo +
 live link, covering UI/features/code quality; fix valid issues, explain
 rejected suggestions, iterate until approved.
+
+## Review score gate
+
+ChatGPT/Codex detailed review must score every project at least 96/100 across
+all cases/scenarios, features, UI, engineering, testing, automation,
+icons/images quality, and text/wording. Track score + session link per project
+in the detail view; iterate valid fixes until score >=96 and approved.
