@@ -203,7 +203,7 @@
       "pending": "Payment-gateway review in progress",
       "previous": 86,
       "repo": null,
-      "status": "External review",
+      "status": "Good — monitoring leads/orders, gateway review",
       "testPack": "test-packs/valuemela-local-test-pack.md",
       "subtitle": "E-commerce · Clothing",
       "icon": "V",
@@ -232,7 +232,7 @@
       "latest": 82,
       "live": null,
       "name": "Jobs",
-      "pending": "Factual details (designation, resume file, LinkedIn URL)",
+      "pending": "Resume/LinkedIn/Naukri in 2–3 days, then portals/portfolio/GitHub 100%",
       "previous": 70,
       "repo": null,
       "status": "Preparation — applications 1 Feb 2027",
@@ -267,7 +267,7 @@
       "pending": "None — daily publishing",
       "previous": null,
       "repo": null,
-      "status": "Live — daily 5 PM IST",
+      "status": "Daily 5 PM IST — analysis ongoing",
       "testPack": "test-packs/ai-world-360-local-test-pack.md",
       "subtitle": "News · AI daily brief",
       "icon": "◎",
@@ -291,7 +291,7 @@
       "needsAction": false
     }
   ],
-  "updated_at_ist": "2026-12-19 18:04 IST",
+  "updated_at_ist": "2026-12-19 18:07 IST",
   "business": [
     {
       "name": "Website Business Leads",
@@ -300,7 +300,7 @@
       "status": "Excel ready — no outreach yet",
       "detail": "India 572 businesses with public phone (Bhimavaram 148, Rajahmundry 154, Palakollu 109, Tanuku 108, nearby rest). 396 no website, 57 social/directory only, 9 weak sites.",
       "detail2": "Compulsory: 36 NEW + 19 REWORK with evidence. International: USA 279, UK 218, Dubai 66 — one Excel, sheet per country. 33 sites unverified (rate limit), re-audit before outreach.",
-      "pending": "Owner decision: outreach order. Rule: never mention cost/price to any client.",
+      "pending": "SIM in 3–4 days, then WhatsApp Business outreach approval",
       "downloadNote": "Excel files stay private (contain phone numbers) — download from Website Business Leads chat, never published here."
     },
     {
@@ -310,14 +310,14 @@
       "status": "In progress — completing to 100%",
       "detail": "Master skills list from resume + Training library, no employer/professional details. Queue: Freelancer finishing, then Upwork + Fiverr, then Contra, PeoplePerHour, Guru, Truelancer, Workana.",
       "detail2": "Profile links/status added here as each profile completes and is verified.",
-      "pending": "Secure sign-in where a platform asks; owner approval before publishing changes.",
+      "pending": "SIM + profile photo in 3–4 days, then complete 100%",
       "downloadNote": "Profile pack prepared in Website Business Leads workspace."
     },
     {
       "name": "Konic Salon",
       "icon": "✂",
       "color": "#be185d",
-      "status": "Review internal 87.5/100, overall 82.5/100 — fixes in progress",
+      "status": "Review loop — zero fixes target, internal 100/overall 99",
       "detail": "Live: https://varunjakkampudi-tech.github.io/konic-salon-system/ — repo public, 2 branches, release v1.1.0. ChatGPT strict review (visual desktop/tablet/mobile) did not approve; previous 99 not confirmed.",
       "detail2": "Fixes: owner approval, header/hero wrapping, enquiry wording, privacy notice, responsive visual QA, branch-protection gating, imagery, repo description/version, a11y/visual tests, Lighthouse, listing/Search Console. Session: https://chatgpt.com/c/6b2639e0-3d84-83ee-a6e0-fa21d60a62f1",
       "pending": "Owner approval content/images; fix loop to internal 100/overall 99; client/domain after.",
