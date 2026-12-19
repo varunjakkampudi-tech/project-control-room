@@ -93,7 +93,7 @@ document.getElementById("project-grid").addEventListener("keydown",e=>{
 /* Real actions — no dummy controls */
 let sortByProgress=false;
 function toast(msg){const t=document.getElementById("toast");t.textContent=msg;t.hidden=false;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(()=>{t.classList.remove("show");setTimeout(()=>t.hidden=true,300);},2600);}
-function setFilter(f){document.querySelectorAll("[data-nav]").forEach(x=>{x.classList.remove("active");x.removeAttribute("aria-current");});activeFilter=f;document.querySelectorAll(".filter").forEach(b=>{const on=b.dataset.filter===f;b.classList.toggle("active",on);b.setAttribute("aria-pressed",on?"true":"false");});render();}
+function setFilter(f){document.querySelectorAll("[data-nav],[data-mnav]").forEach(x=>{x.classList.remove("active");x.removeAttribute("aria-current");});activeFilter=f;document.querySelectorAll(".filter").forEach(b=>{const on=b.dataset.filter===f;b.classList.toggle("active",on);b.setAttribute("aria-pressed",on?"true":"false");});render();}
 function applySort(){const g=document.getElementById("project-grid");const cards=[...g.children];
  if(sortByProgress){cards.sort((a,b)=>{const pa=allProjects.find(p=>p.name===a.dataset.project),pb=allProjects.find(p=>p.name===b.dataset.project);return (pb.latest??-1)-(pa.latest??-1);});}
  else{cards.sort((a,b)=>allProjects.findIndex(p=>p.name===a.dataset.project)-allProjects.findIndex(p=>p.name===b.dataset.project));}
