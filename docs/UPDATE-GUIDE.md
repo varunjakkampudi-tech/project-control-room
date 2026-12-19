@@ -3,7 +3,7 @@
 ## Architecture
 
 Static site, no build step. `index.html` + `assets/` render
-`data/projects.json` in the browser; the header clock uses the
+`data/projects.json` in the browser; the header shows the stored IST timestamp; greeting uses
 `Asia/Kolkata` timezone. GitHub Pages serves the `main` branch root.
 
 ```text
