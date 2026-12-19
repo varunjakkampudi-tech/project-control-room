@@ -117,7 +117,7 @@ document.querySelectorAll("[data-nav]").forEach(a=>a.addEventListener("click",e=
 document.addEventListener("keydown",e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==="k"){e.preventDefault();document.getElementById("search")?.focus();}});
 
 document.querySelectorAll("[data-mnav]").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();
- document.querySelectorAll("[data-mnav]").forEach(x=>x.classList.toggle("active",x===a));
+ document.querySelectorAll("[data-mnav]").forEach(x=>{x.classList.toggle("active",x===a);if(x===a)x.setAttribute("aria-current","true");else x.removeAttribute("aria-current");});
  const act=a.dataset.mnav;
  if(act==="projects")setFilter("all");
  else if(act==="activity"){setFilter("action");toast("Projects needing your input");}
