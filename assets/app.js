@@ -67,6 +67,7 @@ ${breakdownRow("Features",b.features)}
 <div><small>GitHub repo</small>${p.repo?`<a href="${esc(p.repo)}" target="_blank" rel="noopener">${esc(p.repo.replace("https://github.com/",""))}</a>`:"—"}</div>
 <div><small>Live / preview</small>${p.live?`<a href="${esc(p.live)}" target="_blank" rel="noopener">${esc(p.liveLabel)} — open</a>`:esc(p.liveLabel)}</div>
 <div><small>Domain</small><span>${esc(p.domain)}</span></div>
+<div><small>ChatGPT / Codex review session</small>${p.reviewSession?`<a href="${esc(p.reviewSession)}" target="_blank" rel="noopener">Open review session</a>`:"<span>Starts at 92% production-ready</span>"}</div>
 <div><small>Pending from owner</small><span>${esc(p.pending)}</span></div>
 </div>
 <h3>Evidence</h3><p class="evidence">${esc(b.evidence||"")}</p>
