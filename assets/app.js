@@ -11,9 +11,9 @@ const score=scored?`<div class="score-row"><div><small>Previous</small><strong>$
 :`<div class="score-row"><div><small>Yesterday</small><strong>Daily</strong></div><span class="arrow">→</span><div><small>Latest</small><strong>5 PM</strong></div><span class="change">▲ live</span></div>
 <div class="bar-row"><div class="bar"><span style="width:100%"></span></div><b>Daily</b></div>`;
 const nonePending=/^none/i.test(p.pending);
-const compact=`<button type="button" class="compact-row" aria-expanded="false" aria-controls="detail-${esc(p.name.toLowerCase())}"><span class="compact-dot" style="background:${esc(p.color)}">${esc(p.icon)}</span><div class="compact-main"><strong>${esc(p.name)}</strong><small>${esc(p.subtitle)} · ${esc(p.domainShort)}</small><div class="bar"><span style="width:${scored?p.latest:100}%"></span></div></div><div class="compact-score"><strong>${scored?p.latest+"%":"Daily"}</strong><small>${scored?"prev "+p.previous+"%":"5 PM IST"}</small></div><span class="compact-chevron">›</span></button>`;
-return `<article class="card project" data-name="${esc(p.name.toLowerCase())}" data-project="${esc(p.name)}">${compact}<div class="card-detail" role="region" aria-label="${esc(p.name)} details" id="detail-${esc(p.name.toLowerCase())}">
-<div class="project-head"><span class="proj-icon" style="background:${esc(p.color)}">${esc(p.icon)}</span><div><h2>${esc(p.name)}${p.daily?'<span class="daily-badge">DAILY</span>':""}</h2><small>${esc(p.subtitle)}</small></div><span class="updated">${esc(p.updated)}</span><span class="dots">···</span></div>
+const compact=`<button type="button" class="compact-row" aria-expanded="false" aria-controls="detail-${esc(p.name.toLowerCase().replace(/[^a-z0-9]+/g,"-"))}"><span class="compact-dot" style="background:${esc(p.color)}">${esc(p.icon)}</span><div class="compact-main"><strong>${esc(p.name)}</strong><small>${esc(p.subtitle)} · ${esc(p.domainShort)}</small><div class="bar"><span style="width:${scored?p.latest:100}%"></span></div></div><div class="compact-score"><strong>${scored?p.latest+"%":"Daily"}</strong><small>${scored?"prev "+p.previous+"%":"5 PM IST"}</small></div><span class="compact-chevron">›</span></button>`;
+return `<article class="card project" data-name="${esc(p.name.toLowerCase().replace(/[^a-z0-9]+/g,"-"))}" data-project="${esc(p.name)}">${compact}<div class="card-detail" role="region" aria-label="${esc(p.name)} details" id="detail-${esc(p.name.toLowerCase().replace(/[^a-z0-9]+/g,"-"))}">
+<div class="project-head"><span class="proj-icon" style="background:${esc(p.color)}">${esc(p.icon)}</span><div><h2>${esc(p.name)}${p.daily?'<span class="daily-badge">DAILY</span>':""}</h2><small>${esc(p.subtitle)}</small></div><span class="updated">${esc(p.updated)}</span></div>
 ${score}
 <div class="meta">${metaLink("◉ GitHub",p.repo,p.repo?"main · synced":"—",p.repo?"green":"gray")}${metaLink("○ Live",p.live,p.liveLabel,p.live?"green":"amber")}${metaLink("↗ Domain",null,p.domainShort,"gray")}</div>
 <div class="pending-strip${nonePending?" none":""}">${nonePending?"✓ <b>Nothing pending</b>":`♙ Pending from owner: <b>${esc(p.pending)}</b>`}</div>
@@ -25,15 +25,16 @@ if(q&&!(p.name+" "+p.subtitle+" "+p.pending+" "+p.status+" "+p.domain+" "+(p.rep
 if(activeFilter==="progress")return typeof p.latest==="number"&&p.latest<90;
 if(activeFilter==="near")return typeof p.latest==="number"&&p.latest>=90;
 if(activeFilter==="daily")return !!p.daily;
+if(activeFilter==="live")return !!p.live;
 if(activeFilter==="action")return !!p.needsAction;
 return true;});
-document.getElementById("project-grid").innerHTML=list.length?list.map(card).join(""):'<p class="empty">No projects match.</p>';}
+if(window.__sortByProgress)list.sort((a,b)=>(b.latest??-1)-(a.latest??-1));document.getElementById("project-grid").innerHTML=list.length?list.map(card).join(""):'<p class="empty">No projects match.</p>';}
 document.getElementById("search").addEventListener("input",render);
 document.querySelectorAll(".filter").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".filter").forEach(x=>{x.classList.remove("active");x.setAttribute("aria-pressed","false");});b.classList.add("active");b.setAttribute("aria-pressed","true");activeFilter=b.dataset.filter;render();}));
 fetch("data/projects.json").then(r=>{if(!r.ok)throw new Error(r.status);return r.json();}).then(data=>{
 allProjects=data.projects;document.getElementById("last-updated").textContent=data.updated_at_ist||"—";
 document.getElementById("updated-at").textContent=data.updated_at_ist;
-document.getElementById("footer-note").textContent=`Last full audit ${data.updated_at_ist} · 9 projects checked`;
+document.getElementById("footer-note").textContent=`Data updated ${data.updated_at_ist} · 9 projects checked`;
 const scored=data.projects.filter(p=>typeof p.latest==="number");
 const avg=Math.round(scored.reduce((s,p)=>s+p.latest,0)/scored.length*10)/10;
 const prevAvg=Math.round(scored.reduce((s,p)=>s+p.previous,0)/scored.length*10)/10;
@@ -94,7 +95,7 @@ function applySort(){const g=document.getElementById("project-grid");const cards
  if(sortByProgress){cards.sort((a,b)=>{const pa=allProjects.find(p=>p.name===a.dataset.project),pb=allProjects.find(p=>p.name===b.dataset.project);return (pb.latest??-1)-(pa.latest??-1);});}
  else{cards.sort((a,b)=>allProjects.findIndex(p=>p.name===a.dataset.project)-allProjects.findIndex(p=>p.name===b.dataset.project));}
  cards.forEach(c=>g.appendChild(c));}
-document.getElementById("sort-btn")?.addEventListener("click",e=>{sortByProgress=!sortByProgress;e.currentTarget.textContent=(sortByProgress?"Sorted by progress":"Project order")+" ⇅";applySort();toast(sortByProgress?"Sorted by latest progress":"Project order restored");});
+document.getElementById("sort-btn")?.addEventListener("click",e=>{sortByProgress=!sortByProgress;window.__sortByProgress=sortByProgress;e.currentTarget.textContent=(sortByProgress?"Sorted by progress":"Project order")+" ⇅";applySort();toast(sortByProgress?"Sorted by latest progress":"Project order restored");});
 document.getElementById("grid-btn")?.addEventListener("click",()=>{document.getElementById("project-grid").classList.remove("list-view");document.getElementById("grid-btn").classList.add("active");document.getElementById("grid-btn").setAttribute("aria-pressed","true");document.getElementById("list-btn").classList.remove("active");document.getElementById("list-btn").setAttribute("aria-pressed","false");});
 document.getElementById("list-btn")?.addEventListener("click",()=>{document.getElementById("project-grid").classList.add("list-view");document.getElementById("list-btn").classList.add("active");document.getElementById("list-btn").setAttribute("aria-pressed","true");document.getElementById("grid-btn").classList.remove("active");document.getElementById("grid-btn").setAttribute("aria-pressed","false");});
 document.getElementById("notify-btn")?.addEventListener("click",()=>{const n=allProjects.filter(p=>p.needsAction).length;toast(n+" projects need your input — filtered below");setFilter("action");document.getElementById("projects").scrollIntoView({behavior:"smooth"});});
@@ -104,7 +105,7 @@ document.querySelectorAll("[data-nav]").forEach(a=>a.addEventListener("click",e=
  if(act==="tasks"){setFilter("action");}
  else if(act==="deployments"){setFilter("near");}
  else if(act==="projects"||act==="overview"){setFilter("all");}
- else if(act==="domains"){setFilter("all");toast("Domain status is on each project card and detail");}
+ else if(act==="domains"){setFilter("live");toast("Projects with live links");}
  else if(act==="documents"){document.getElementById("business").scrollIntoView({behavior:"smooth"});}
  else if(act==="activity"){setFilter("action");document.getElementById("projects").scrollIntoView({behavior:"smooth"});}
  else if(act==="settings"){document.getElementById("business").scrollIntoView({behavior:"smooth"});toast("Rules & gates are in Business & operations");}
