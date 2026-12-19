@@ -12,7 +12,7 @@ const score=scored?`<div class="score-row"><div><small>Previous</small><strong>$
 <div class="bar-row"><div class="bar"><span style="width:100%"></span></div><b>Daily</b></div>`;
 const nonePending=/^none/i.test(p.pending);
 const compact=`<button type="button" class="compact-row" aria-expanded="false" aria-controls="detail-${esc(p.name.toLowerCase())}"><span class="compact-dot" style="background:${esc(p.color)}">${esc(p.icon)}</span><div class="compact-main"><strong>${esc(p.name)}</strong><small>${esc(p.subtitle)} · ${esc(p.domainShort)}</small><div class="bar"><span style="width:${scored?p.latest:100}%"></span></div></div><div class="compact-score"><strong>${scored?p.latest+"%":"Daily"}</strong><small>${scored?"prev "+p.previous+"%":"5 PM IST"}</small></div><span class="compact-chevron">›</span></button>`;
-return `<article class="card project" data-name="${esc(p.name.toLowerCase())}" data-project="${esc(p.name)}">${compact}<div class="card-detail" id="detail-${esc(p.name.toLowerCase())}">
+return `<article class="card project" data-name="${esc(p.name.toLowerCase())}" data-project="${esc(p.name)}">${compact}<div class="card-detail" role="region" aria-label="${esc(p.name)} details" id="detail-${esc(p.name.toLowerCase())}">
 <div class="project-head"><span class="proj-icon" style="background:${esc(p.color)}">${esc(p.icon)}</span><div><h2>${esc(p.name)}${p.daily?'<span class="daily-badge">DAILY</span>':""}</h2><small>${esc(p.subtitle)}</small></div><span class="updated">${esc(p.updated)}</span><span class="dots">···</span></div>
 ${score}
 <div class="meta">${metaLink("◉ GitHub",p.repo,p.repo?"main · synced":"—",p.repo?"green":"gray")}${metaLink("○ Live",p.live,p.liveLabel,p.live?"green":"amber")}${metaLink("↗ Domain",null,p.domainShort,"gray")}</div>
@@ -71,7 +71,7 @@ ${breakdownRow("Features",b.features)}
 <div><small>Pending from owner</small><span>${esc(p.pending)}</span></div>
 </div>
 <h3>Evidence</h3><p class="evidence">${esc(b.evidence||"")}</p>
-<div class="card-actions"><button class="btn detail-btn" type="button" data-detail="${esc(p.name)}">Details</button><a class="btn" href="${esc(p.testPack)}" download>⇩ Download test pack</a><a class="btn" href="${esc(p.envTemplate)}" download>&lt;/&gt; Env template</a></div>`;
+<div class="card-actions"><a class="btn" href="${esc(p.testPack)}" download>⇩ Download test pack</a><a class="btn" href="${esc(p.envTemplate)}" download>&lt;/&gt; Env template</a></div>`;
 const o=document.getElementById("detail-overlay");o.hidden=false;document.body.style.overflow="hidden";document.getElementById("detail-close").focus();}
 function closeDetail(){document.getElementById("detail-overlay").hidden=true;document.body.style.overflow="";if(lastFocused&&lastFocused.focus)lastFocused.focus();lastFocused=null;}
 document.getElementById("detail-close").addEventListener("click",closeDetail);

@@ -157,3 +157,5 @@ html{scroll-behavior:smooth}
 .compact-row{width:100%;background:none;border:0;font:inherit;text-align:left;cursor:pointer}
 .card-actions .btn{white-space:nowrap}
 html,body{overflow-x:hidden}
+.card-actions{flex-wrap:wrap}
+.card-actions .btn{flex:1 1 auto;text-align:center}
