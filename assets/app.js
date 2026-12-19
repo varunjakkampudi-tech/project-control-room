@@ -47,7 +47,7 @@ document.getElementById("overall-bar-wrap").setAttribute("aria-valuenow",avg);
 document.getElementById("overall-note").innerHTML=`across 9 projects &nbsp;<span class="change">${avg>=prevAvg?"▲":"▼"} ${Math.abs(avg-prevAvg).toFixed(1)}% vs previous</span>`;
 document.getElementById("deployed-count").textContent=data.projects.filter(p=>p.live).length;
 document.getElementById("pending-count").textContent=data.projects.filter(p=>!/^none/i.test(p.pending)).length;
-render();const dq=new URLSearchParams(location.search).get("project");if(dq)openDetail(dq);document.getElementById("project-grid").addEventListener("click",e=>{const row=e.target.closest(".compact-row");if(row)row.parentElement.classList.toggle("open");});}).catch(()=>{document.getElementById("load-error").hidden=false;});
+renderBusiness(data.business||[]);render();const dq=new URLSearchParams(location.search).get("project");if(dq)openDetail(dq);document.getElementById("project-grid").addEventListener("click",e=>{const row=e.target.closest(".compact-row");if(row)row.parentElement.classList.toggle("open");});}).catch(()=>{document.getElementById("load-error").hidden=false;});
 
 function pct(v){return typeof v==="number"?v+"%":"—";}
 function breakdownRow(label,v){return `<div class="bd-row"><span>${label}</span><div class="bar"><span style="width:${typeof v==="number"?v:0}%"></span></div><strong>${pct(v)}</strong></div>`;}
@@ -123,3 +123,11 @@ document.querySelectorAll("[data-mnav]").forEach(a=>a.addEventListener("click",e
  else if(act==="reports"){if(!sortByProgress)document.getElementById("sort-btn")?.click();toast("Sorted by latest progress");}
  else toast("Theme: Mobile Option 2 · tap a project for details");
  document.getElementById("projects").scrollIntoView({behavior:"smooth"});}));
+
+function renderBusiness(items){const g=document.getElementById("business-grid");if(!g)return;
+g.innerHTML=items.map(b=>`<article class="card business-card">
+<div class="project-head"><span class="proj-icon" style="background:${esc(b.color)}">${esc(b.icon)}</span><div><strong>${esc(b.name)}</strong><small>${esc(b.status)}</small></div></div>
+<p>${esc(b.detail)}</p><p>${esc(b.detail2)}</p>
+<div class="pending-strip">⚠ Pending: <strong>${esc(b.pending)}</strong></div>
+${b.downloadNote?`<small class="biz-note">${esc(b.downloadNote)}</small>`:""}
+</article>`).join("");}
