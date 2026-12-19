@@ -29,7 +29,8 @@
         "evidence": "Measured restatement: ~62% production-ready / ~78% code-complete; 21 blockers; local fixes unpushed pending reconciliation approval"
       },
       "reviewSession": "https://chatgpt.com/c/6b243f01-a800-83ec-bb91-1b8b549115cf",
-      "reviewScore": null
+      "reviewScore": null,
+      "differentiation": "Zero-knowledge AI chat for non-technical business owners: guided setup, plain language, leads/inbox in one simple flow."
     },
     {
       "domain": "careerscope.tech — active, expires 2027-09-18",
@@ -59,7 +60,8 @@
         "evidence": "Estimate ~42%; verified 60/328, Stages 1-4 50/57; frontend preview live, registration disabled; CI fix queued"
       },
       "reviewSession": "https://chatgpt.com/c/6b24401a-a23c-83ec-90f1-56721d673b39",
-      "reviewScore": null
+      "reviewScore": null,
+      "differentiation": "End-to-end career companion: plan, resume, interview prep, jobs and skills with privacy-first, no auto-apply."
     },
     {
       "domain": "Not purchased — buy after all projects done",
@@ -89,7 +91,8 @@
         "evidence": "Measured restatement: ~70% deployment-ready, 0% launch-ready; Phase 01 open, gates 0/6; UI/Pages batch local unpushed"
       },
       "reviewSession": null,
-      "reviewScore": null
+      "reviewScore": null,
+      "differentiation": "Trusted local services for Tanuku: WhatsApp-first requests, first valid acceptance, merchant-set pricing, COD."
     },
     {
       "domain": "lensmate.tech — active, expires 2027-10-20",
@@ -119,7 +122,8 @@
         "evidence": "Measured restatement: ~60% full physical readiness; internal software/firmware essentially complete, 346/346, CI green; no glasses yet"
       },
       "reviewSession": "https://chatgpt.com/c/6b22fedf-60f0-83ee-8d4f-74f456daba86",
-      "reviewScore": null
+      "reviewScore": null,
+      "differentiation": "Private AI spectacles: deliberate capture only, no capture light, mic mute, private audio, owner-controlled memory."
     },
     {
       "domain": "GitHub Pages",
@@ -149,7 +153,8 @@
         "evidence": "ChatGPT review in progress, not approved yet; 34/34 courses live; CI green; local/device test pending"
       },
       "reviewSession": "https://chatgpt.com/local/6b23b6d9-019c-83ee-97b5-683e4cd400bf",
-      "reviewScore": null
+      "reviewScore": null,
+      "differentiation": "Teacher-style complete lessons for every topic/subtopic with examples, debugging, projects and interview Q&A."
     },
     {
       "domain": "Buy after client approval",
@@ -179,7 +184,8 @@
         "evidence": "ChatGPT review 9.7/10 = 97/100 approved; release v6.7; fixes done; remaining device checks, client sign-off, domain after approval"
       },
       "reviewSession": "https://chatgpt.com/local/6b23b0a4-1920-83ee-a780-66e531e600b7",
-      "reviewScore": 97
+      "reviewScore": 97,
+      "differentiation": "Simple premium gym site: clear price, timings, location and one-tap WhatsApp enquiry for local members."
     },
     {
       "domain": "valuemela.co.in — leased, active",
@@ -209,7 +215,8 @@
         "evidence": "Store live prepaid-only; payment-gateway review in progress"
       },
       "reviewSession": null,
-      "reviewScore": null
+      "reviewScore": null,
+      "differentiation": "Honest-price clothing with prepaid-only safety, clear policies and written support."
     },
     {
       "domain": "—",
@@ -239,7 +246,8 @@
         "evidence": "288 researched, 192 shortlisted; Phase 2 preparation ~82%"
       },
       "reviewSession": null,
-      "reviewScore": null
+      "reviewScore": null,
+      "differentiation": "Discreet, evidence-based job-search system: 192 shortlisted platforms, tracker and interview roadmap."
     },
     {
       "domain": "—",
@@ -269,7 +277,8 @@
         "evidence": "Daily Telugu video 5 PM IST on YouTube and Instagram with thumbnails"
       },
       "reviewSession": null,
-      "reviewScore": null
+      "reviewScore": null,
+      "differentiation": "Daily Telugu AI/tech video at 5 PM with captions and thumbnails on YouTube + Instagram."
     }
   ],
   "updated_at_ist": "2026-12-19 09:48 IST"

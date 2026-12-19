@@ -55,6 +55,7 @@ function openDetail(name){const p=allProjects.find(x=>x.name===name);if(!p)retur
 document.getElementById("detail-content").innerHTML=`
 <div class="project-head"><span class="proj-icon" style="background:${esc(p.color)}">${esc(p.icon)}</span><div><h2 id="detail-title">${esc(p.name)}</h2><small>${esc(p.subtitle)}</small></div><span class="updated">${esc(p.updated)}</span></div>
 <div class="detail-score"><div><small>Previous</small><strong>${pct(p.previous)}</strong></div><span class="arrow">→</span><div><small>Latest</small><strong>${pct(p.latest)}</strong></div><span class="status-pill">${esc(p.status)}</span></div>
+<h3>Why it wins</h3><p class="evidence">${esc(p.differentiation||"")}</p>
 <h3>Implementation breakdown</h3>
 ${breakdownRow("Frontend implementation",b.frontend)}
 ${breakdownRow("Backend implementation",b.backend)}
