@@ -281,7 +281,7 @@
       "differentiation": "Daily Telugu AI/tech video at 5 PM with captions and thumbnails on YouTube + Instagram."
     }
   ],
-  "updated_at_ist": "2026-12-19 13:49 IST",
+  "updated_at_ist": "2026-12-19 13:51 IST",
   "business": [
     {
       "name": "Website Business Leads",
@@ -307,10 +307,10 @@
       "name": "Konic Salon",
       "icon": "✂",
       "color": "#be185d",
-      "status": "Internal 100% · overall 99% · ChatGPT 99/100 approved",
-      "detail": "Live: https://varunjakkampudi-tech.github.io/konic-salon-system/ — repo public, 2 branches, release v1.1.0.",
-      "detail2": "ChatGPT review 99/100 approved. Review session: https://chatgpt.com/c/6b2639e0-3d84-83ee-a6e0-fa21d60a62f1 — loop until internal 100 / overall 99 confirmed. Remaining 1%: client sign-off and domain.",
-      "pending": "Client sign-off; domain after approval. SIM item tracked separately until resolved.",
+      "status": "Review FAIL — internal 81.8/100, overall 75.8/100, fixes in progress",
+      "detail": "Live: https://varunjakkampudi-tech.github.io/konic-salon-system/ — repo public, 2 branches, release v1.1.0. ChatGPT strict review (visual desktop/tablet/mobile) did not approve; previous 99 not confirmed.",
+      "detail2": "Fixes: owner approval, header/hero wrapping, enquiry wording, privacy notice, responsive visual QA, branch-protection gating, imagery, repo description/version, a11y/visual tests, Lighthouse, listing/Search Console. Session: https://chatgpt.com/c/6b2639e0-3d84-83ee-a6e0-fa21d60a62f1",
+      "pending": "Owner approval content/images; fix loop to internal 100/overall 99; client/domain after.",
       "downloadNote": ""
     },
     {
