@@ -281,7 +281,7 @@
       "differentiation": "Daily Telugu AI/tech video at 5 PM with captions and thumbnails on YouTube + Instagram."
     }
   ],
-  "updated_at_ist": "2026-12-19 12:33 IST",
+  "updated_at_ist": "2026-12-19 13:25 IST",
   "business": [
     {
       "name": "Website Business Leads",
@@ -307,10 +307,10 @@
       "name": "Konic Salon",
       "icon": "✂",
       "color": "#be185d",
-      "status": "In progress",
-      "detail": "Salon management system project. Details, repo/live links and percentage update here after fresh verification from its chat.",
-      "detail2": "SIM pending item tracked with this project until resolved.",
-      "pending": "SIM pending; fresh status verification from Konic chat.",
+      "status": "Internal 100% · overall 99% · ChatGPT 99/100 approved",
+      "detail": "Live: https://varunjakkampudi-tech.github.io/konic-salon-system/ — repo public, 2 branches, release v1.1.0.",
+      "detail2": "ChatGPT review 99/100 approved. Remaining 1%: client sign-off and domain.",
+      "pending": "Client sign-off; domain after approval. SIM item tracked separately until resolved.",
       "downloadNote": ""
     },
     {
