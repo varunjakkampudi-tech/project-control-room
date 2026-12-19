@@ -5,18 +5,18 @@
       "domain": "oraone.in — active",
       "envTemplate": "env-templates/oraone.env.example",
       "latest": 62,
-      "live": null,
+      "live": "https://varunjakkampudi-tech.github.io/OraOne/",
       "name": "OraOne",
-      "pending": "Legal pack self-approval; local-machine test; domain connection pending Spaceship login",
+      "pending": "Legal pack self-approval; local-machine test; oraone.in domain connection (Spaceship login)",
       "previous": 86,
       "repo": "https://github.com/varunjakkampudi-tech/OraOne",
-      "status": "In progress — restated after evidence review",
+      "status": "UI rework in progress — premium + images",
       "testPack": "test-packs/oraone-local-test-pack.md",
       "subtitle": "AI chat platform · Business automation",
       "icon": "O",
       "color": "#1e2a9e",
       "updated": "Updated today",
-      "liveLabel": "Preview pending",
+      "liveLabel": "Preview live (Pages)",
       "domainShort": "oraone.in",
       "daily": false,
       "breakdown": {
@@ -67,18 +67,18 @@
       "domain": "Not purchased — buy after all projects done",
       "envTemplate": "env-templates/fixhub24.env.example",
       "latest": 70,
-      "live": null,
+      "live": "https://varunjakkampudi-tech.github.io/FixHub24/",
       "name": "FixHub24",
       "pending": "One GST for all businesses (planned); sales-person hiring approval later; local-machine test",
       "previous": 82,
       "repo": "https://github.com/varunjakkampudi-tech/FixHub24",
-      "status": "In progress — restated, launch NO-GO",
+      "status": "Target 99% — review after Training+WILDHUB",
       "testPack": "test-packs/fixhub24-local-test-pack.md",
       "subtitle": "Home services · Marketplace",
       "icon": "⚒",
       "color": "#f97316",
       "updated": "Updated today",
-      "liveLabel": "Preview pending",
+      "liveLabel": "Preview live (Pages)",
       "domainShort": "Not purchased",
       "daily": false,
       "breakdown": {
@@ -134,7 +134,7 @@
       "pending": "Local-machine + device test",
       "previous": 99,
       "repo": "https://github.com/varunjakkampudi-tech/training",
-      "status": "Fixing to 99% — review in progress",
+      "status": "Review loop in progress — fixing to 99%",
       "testPack": "test-packs/training-local-test-pack.md",
       "subtitle": "LMS · Course platform",
       "icon": "T",
@@ -281,5 +281,47 @@
       "differentiation": "Daily Telugu AI/tech video at 5 PM with captions and thumbnails on YouTube + Instagram."
     }
   ],
-  "updated_at_ist": "2026-12-19 11:58 IST"
+  "updated_at_ist": "2026-12-19 12:33 IST",
+  "business": [
+    {
+      "name": "Website Business Leads",
+      "icon": "◎",
+      "color": "#0f766e",
+      "status": "Excel ready — no outreach yet",
+      "detail": "India 572 businesses with public phone (Bhimavaram 148, Rajahmundry 154, Palakollu 109, Tanuku 108, nearby rest). 396 no website, 57 social/directory only, 9 weak sites.",
+      "detail2": "Compulsory: 36 NEW + 19 REWORK with evidence. International: USA 279, UK 218, Dubai 66 — one Excel, sheet per country. 33 sites unverified (rate limit), re-audit before outreach.",
+      "pending": "Owner decision: outreach order. Rule: never mention cost/price to any client.",
+      "downloadNote": "Excel files stay private (contain phone numbers) — download from Website Business Leads chat, never published here."
+    },
+    {
+      "name": "Freelancing Profiles",
+      "icon": "⬢",
+      "color": "#4f46e5",
+      "status": "In progress — completing to 100%",
+      "detail": "Master skills list from resume + Training library, no employer/professional details. Queue: Freelancer finishing, then Upwork + Fiverr, then Contra, PeoplePerHour, Guru, Truelancer, Workana.",
+      "detail2": "Profile links/status added here as each profile completes and is verified.",
+      "pending": "Secure sign-in where a platform asks; owner approval before publishing changes.",
+      "downloadNote": "Profile pack prepared in Website Business Leads workspace."
+    },
+    {
+      "name": "Konic Salon",
+      "icon": "✂",
+      "color": "#be185d",
+      "status": "In progress",
+      "detail": "Salon management system project. Details, repo/live links and percentage update here after fresh verification from its chat.",
+      "detail2": "SIM pending item tracked with this project until resolved.",
+      "pending": "SIM pending; fresh status verification from Konic chat.",
+      "downloadNote": ""
+    },
+    {
+      "name": "Rules & Gates",
+      "icon": "⚑",
+      "color": "#b45309",
+      "status": "Always on",
+      "detail": "Never mention cost/price to any client. 92% gate: Codex review (luna 6 light), score ≥96/100, iterate valid fixes. Target 99% production-ready, 1% domain/deployment.",
+      "detail2": "Sequence: Training+WILDHUB to 99%, owner recheck, then FixHub24+LensMate review. UI exact selected images, every click real, no dummy.",
+      "pending": "Legal self-approvals, local-machine tests, spending approvals at gates.",
+      "downloadNote": ""
+    }
+  ]
 }
