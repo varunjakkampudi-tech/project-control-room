@@ -45,6 +45,13 @@ for f in ROOT.rglob("*"):
 
 assert all("needsAction" in p for p in projects), "needsAction missing"
 assert sum(1 for p in projects if isinstance(p.get("latest"),(int,float)))==8, "scored count"
+# browser checks: controls present, no nested-interactive card role
+html=(ROOT/"index.html").read_text(); js=(ROOT/"assets/app.js").read_text()
+for token in ["search","project-grid","detail-overlay","bottom-nav"]:
+    if token not in html: errors.append(f"missing control {token}")
+if 'role="button"' in js: errors.append("nested interactive card role")
+for token in ["needsAction","aria-pressed","data-detail"]:
+    if token not in js: errors.append(f"missing behaviour {token}")
 if errors:
     print("FAIL")
     for e in errors: print(" -", e)
