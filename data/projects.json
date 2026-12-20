@@ -163,22 +163,22 @@
       "reviewStatus": "Review in progress — internal 82/100, overall 62/100, loop continuing"
     },
     {
-      "domain": "Domain future only",
+      "domain": "wildhubgym.in — active, expires 2027-12-20, auto-renew OFF",
       "envTemplate": "env-templates/wildhub.env.example",
-      "latest": 99,
-      "live": "https://varunjakkampudi-tech.github.io/wildhub-gym-website/",
+      "latest": 100,
+      "live": "https://wildhubgym.in/",
       "name": "WILDHUB",
-      "pending": "None — domain future only if needed",
-      "previous": 97,
+      "pending": "None — complete. External: client sign-off if client returns",
+      "previous": 99,
       "repo": "https://github.com/varunjakkampudi-tech/wildhub-gym-website",
-      "status": "Complete personal project — internal 100%, overall 99%",
+      "status": "Done — internal 100%, overall 100%",
       "testPack": "test-packs/wildhub-local-test-pack.md",
       "subtitle": "Gym website · Client site",
       "icon": "W",
       "color": "#12805c",
       "updated": "Updated today",
-      "liveLabel": "Preview live",
-      "domainShort": "Domain future only",
+      "liveLabel": "Live",
+      "domainShort": "wildhubgym.in",
       "daily": false,
       "breakdown": {
         "frontend": 100,
@@ -187,12 +187,13 @@
         "uiTablet": 100,
         "uiDesktop": 100,
         "features": 100,
-        "evidence": "Client declined website, will update if needed; complete personal project, no client blocker; domain future only."
+        "evidence": "ChatGPT approved internal 100/100. Live wildhubgym.in, Search Console verified, sitemap success, indexing requested. Master budget Google Sheet linked in Control Room data; separate WILDHUB sheet deleted."
       },
       "reviewSession": "https://chatgpt.com/local/6b23b0a4-1920-83ee-a780-66e531e600b7",
-      "reviewScore": 97,
+      "reviewScore": 100,
       "differentiation": "Simple premium gym site: clear price, timings, location and one-tap WhatsApp enquiry for local members.",
-      "needsAction": false
+      "needsAction": false,
+      "budgetSheet": "https://docs.google.com/spreadsheets/d/18Uz0Qm-OnNpG3y6JPiS5qagRn20gNePr-tAavbjsXes/edit"
     },
     {
       "domain": "valuemela.co.in — leased, active",
@@ -333,5 +334,10 @@
       "pending": "Legal self-approvals, local-machine tests, spending approvals at gates.",
       "downloadNote": ""
     }
-  ]
+  ],
+  "budget": {
+    "googleSheet": "https://docs.google.com/spreadsheets/d/18Uz0Qm-OnNpG3y6JPiS5qagRn20gNePr-tAavbjsXes/edit",
+    "excel": "All-Projects-Budget.xlsx",
+    "note": "One master budget sheet for all projects. Separate WILDHUB sheet deleted. Cross-project learning: every fix/change/review lesson checked and applied across all projects where relevant."
+  }
 }
