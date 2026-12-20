@@ -100,13 +100,13 @@
     {
       "domain": "lensmate.tech — active, expires 2027-10-20",
       "envTemplate": "env-templates/lensmate.env.example",
-      "latest": 60,
+      "latest": 55,
       "live": "https://lensmate.tech/",
       "name": "LensMate",
-      "pending": "Hardware purchase/assembly when owner updates; local test",
-      "previous": 70,
+      "pending": "Phase 2 hardware on purchase; Phase 3 real-device",
+      "previous": 60,
       "repo": "https://github.com/varunjakkampudi-tech/lensmate-ai-spectacles",
-      "status": "ChatGPT APPROVE — internal 100% without hardware",
+      "status": "Phase 1 pre-hardware 100% — Muse+ChatGPT verified incl UI",
       "testPack": "test-packs/lensmate-local-test-pack.md",
       "subtitle": "AI spectacles · Private audio",
       "icon": "◉",
@@ -122,7 +122,7 @@
         "uiTablet": 80,
         "uiDesktop": 84,
         "features": 70,
-        "evidence": "APPROVE internal 100 without hardware. BOM section in LensMate pack: items, images, details, cost, Flipkart/Amazon/local links; paused until hardware update. Kit ~₹6,127 before shipping (verify delivered total before purchase)."
+        "evidence": "CI153/Pages21, lensmate.tech live. Full physical 55%. Phase2 hardware, Phase3 real-device."
       },
       "reviewSession": "https://chatgpt.com/c/6b22fedf-60f0-83ee-8d4f-74f456daba86",
       "reviewScore": 100,
@@ -292,7 +292,7 @@
       "needsAction": false
     }
   ],
-  "updated_at_ist": "2026-12-19 18:11 IST",
+  "updated_at_ist": "2026-12-21 00:28 IST",
   "business": [
     {
       "name": "Website Business Leads",
