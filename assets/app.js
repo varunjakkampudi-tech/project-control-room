@@ -22,7 +22,7 @@ ${score}
 <div class="pending-strip${nonePending?" none":""}">${nonePending?"<b>Nothing pending</b>":`Pending from owner: <b>${esc(p.pending)}</b>`}</div>
 <div class="card-actions"><button class="btn detail-btn" type="button" data-detail="${esc(p.name)}">Details</button><a class="btn" href="${esc(p.testPack)}" download>Download test pack</a><a class="btn" href="${esc(p.envTemplate)}" download>Env template</a></div>
 </div></article>`;}
-function render(){const q=document.getElementById("search").value.trim().toLowerCase();
+function render(){if(!allProjects.length)return;const q=document.getElementById("search").value.trim().toLowerCase();
 const list=allProjects.filter(p=>{
 if(q&&!(p.name+" "+p.subtitle+" "+p.pending+" "+p.status+" "+p.domain+" "+(p.repo||"")+" "+(p.live||"")).toLowerCase().includes(q))return false;
 if(activeFilter==="progress")return typeof p.latest==="number"&&p.latest<90;
@@ -107,12 +107,20 @@ function syncNav(desktopKey,mobileKey){
  document.querySelectorAll("[data-mnav]").forEach(x=>{const on=x.dataset.mnav===mobileKey;x.classList.toggle("active",on);if(on)x.setAttribute("aria-current","true");else x.removeAttribute("aria-current");});
 }
 function clearNav(){syncNav(null,null);}
+const HASH_STATE={"":{nav:"overview",filter:"all"},"#top":{nav:"overview",filter:"all"},
+ "#projects":{nav:"projects",filter:"all",target:"projects"},
+ "#tasks":{nav:"tasks",filter:"action",target:"projects"},
+ "#deployments":{nav:"deployments",filter:"near",target:"projects"},
+ "#live-links":{nav:"domains",filter:"live",target:"projects"},
+ "#activity":{nav:"activity",filter:"action",target:"projects"},
+ "#reports":{nav:"projects",mobile:"reports",filter:"all",target:"projects"},
+ "#business":{nav:"documents",target:"business"},
+ "#rules":{nav:"settings",target:"business"}};
 function syncFromHash(scroll=true){
- const h=location.hash;
- if(h==="#business"){syncNav("documents","more");if(scroll)document.getElementById("business")?.scrollIntoView({behavior:"instant"});}
- else if(h==="#projects"){syncNav("projects","projects");if(scroll)document.getElementById("projects")?.scrollIntoView({behavior:"instant"});}
- else if(h==="#activity"){syncNav("activity","activity");if(scroll)document.getElementById("activity")?.scrollIntoView({behavior:"instant"});}
- else{syncNav("overview","projects");}
+ const st=HASH_STATE[location.hash]||HASH_STATE[""];
+ syncNav(st.nav,st.mobile||NAV_MAP[st.nav]);
+ if(st.filter)setFilter(st.filter);
+ if(scroll&&st.target)document.getElementById(st.target)?.scrollIntoView({behavior:"instant"});
 }
 window.addEventListener("hashchange",()=>syncFromHash(true));
 function setFilter(f){activeFilter=f;document.querySelectorAll(".filter").forEach(b=>{const on=b.dataset.filter===f;b.classList.toggle("active",on);b.setAttribute("aria-pressed",on?"true":"false");});render();}
@@ -138,8 +146,8 @@ document.addEventListener("keydown",e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLower
 document.querySelectorAll("[data-mnav]").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();
  const act=a.dataset.mnav;syncNav(MNAV_MAP[act],act);
  if(act==="projects"){setFilter("all");history.replaceState(null,"","#projects");}
- else if(act==="activity"){setFilter("action");toast("Projects needing your input");}
- else if(act==="reports"){if(!sortByProgress)document.getElementById("sort-btn")?.click();toast("Sorted by latest progress");}
+ else if(act==="activity"){setFilter("action");history.replaceState(null,"","#activity");toast("Projects needing your input");}
+ else if(act==="reports"){history.replaceState(null,"","#reports");if(!sortByProgress)document.getElementById("sort-btn")?.click();toast("Sorted by latest progress");}
  else {history.replaceState(null,"","#business");document.getElementById("business").scrollIntoView({behavior:"smooth"});return;}
  document.getElementById("projects").scrollIntoView({behavior:"smooth"});}));
 

@@ -77,7 +77,7 @@ for(const w of [1440,390]){
  const head=await page.evaluate(()=>{const r=document.querySelector('.business-head h2').getBoundingClientRect();
    return {top:r.top,bottom:r.bottom,vh:innerHeight};});
  if(head.top<0||head.top>head.vh-40)fail(w+' business heading position '+JSON.stringify(head));
- await page.goto(base+'#projects',{waitUntil:'networkidle'}); await page.waitForTimeout(600);
+ await page.goto(base+'#projects',{waitUntil:'load'}); await page.waitForTimeout(600);
  expectNav(await navState(page),'projects','projects',w+' #projects');
  await page.goBack(); await page.waitForTimeout(600);
  expectNav(await navState(page),'documents','more',w+' back to #business');
@@ -98,5 +98,64 @@ for(const w of [1440,390]){
  await page.locator('#search').fill('oraone');
  if(await page.locator('.project').count()!==1)fail(w+' search count');
  console.log('PASS deep-link/dialog/search',w); await page.close();
+}
+
+// Nav/hash collision sequences, every filter, grid/list, focus trap, mobile nav
+{
+ const page=await browser.newPage({viewport:{width:1440,height:900}});
+ const counts={all:data.projects.length,
+  progress:data.projects.filter(p=>typeof p.latest==='number'&&p.latest<90).length,
+  near:data.projects.filter(p=>typeof p.latest==='number'&&p.latest>=90).length,
+  daily:data.projects.filter(p=>p.daily).length,
+  action:needs};
+ await page.goto(base+'#top',{waitUntil:'networkidle'});
+ for(const [f,n] of Object.entries(counts)){
+   await page.locator(`[data-filter="${f}"]`).click();
+   if(await page.locator('.project').count()!==n)fail('filter '+f+' count');
+   if(await page.locator(`[data-filter="${f}"]`).getAttribute('aria-pressed')!=='true')fail('filter '+f+' pressed');
+   for(const o of Object.keys(counts))if(o!==f&&await page.locator(`[data-filter="${o}"]`).getAttribute('aria-pressed')!=='false')fail('filter '+o+' unpressed');
+ }
+ // exact reproduced sequences
+ await page.goto(base+'#top',{waitUntil:'networkidle'});
+ await page.locator('[data-nav="tasks"]').click(); await page.waitForTimeout(500);
+ expectNav(await navState(page),'tasks','activity','tasks from #top');
+ if(await page.locator('.project').count()!==needs)fail('tasks filter count');
+ await page.locator('[data-nav="domains"]').click(); await page.waitForTimeout(500);
+ expectNav(await navState(page),'domains','projects','live links after tasks');
+ const liveN=data.projects.filter(p=>p.live).length;
+ if(await page.locator('.project').count()!==liveN)fail('live links count');
+ await page.locator('[data-nav="deployments"]').click(); await page.waitForTimeout(500);
+ expectNav(await navState(page),'deployments','projects','deployments');
+ if(await page.locator('.project').count()!==counts.near)fail('deployments count');
+ await page.goBack(); await page.waitForTimeout(500);
+ expectNav(await navState(page),'domains','projects','back to live links');
+ // grid/list aria-pressed
+ await page.locator('[data-nav="projects"]').click(); await page.waitForTimeout(300);
+ await page.locator('#list-btn').click();
+ if(await page.locator('#list-btn').getAttribute('aria-pressed')!=='true')fail('list pressed');
+ if(await page.locator('#grid-btn').getAttribute('aria-pressed')!=='false')fail('grid unpressed');
+ await page.locator('#grid-btn').click();
+ if(await page.locator('#grid-btn').getAttribute('aria-pressed')!=='true')fail('grid pressed');
+ // dialog focus trap: Tab from last focusable wraps to close button
+ await page.locator('[data-detail]').first().click();
+ await page.evaluate(()=>{const f=[...document.querySelectorAll('#detail-overlay a, #detail-overlay button')].filter(e=>e.offsetParent!==null);f[f.length-1].focus();});
+ await page.keyboard.press('Tab');
+ if(await page.evaluate(()=>document.activeElement.id)!=='detail-close')fail('focus trap wrap');
+ await page.keyboard.press('Shift+Tab');
+ const wrappedBack=await page.evaluate(()=>document.activeElement.closest('#detail-overlay')!==null&&document.activeElement.id!=='detail-close');
+ if(!wrappedBack)fail('focus trap shift wrap');
+ await page.keyboard.press('Escape');
+ console.log('PASS nav-hash/filter/grid-list/focus-trap'); await page.close();
+ const mp=await browser.newPage({viewport:{width:390,height:900}});
+ await mp.goto(base,{waitUntil:'networkidle'});
+ await mp.locator('[data-mnav="activity"]').click(); await mp.waitForTimeout(500);
+ expectNav(await navState(mp),'activity','activity','mobile activity');
+ if(await mp.locator('.project').count()!==needs)fail('mobile activity count');
+ await mp.locator('[data-mnav="reports"]').click(); await mp.waitForTimeout(500);
+ expectNav(await navState(mp),'projects','reports','mobile reports');
+ await mp.locator('[data-mnav="projects"]').click(); await mp.waitForTimeout(500);
+ expectNav(await navState(mp),'projects','projects','mobile projects');
+ if(await mp.locator('.project').count()!==9)fail('mobile projects count');
+ console.log('PASS mobile nav sequences'); await mp.close();
 }
 await browser.close(); server.close(); console.log('PASS browser-driven responsive tests');

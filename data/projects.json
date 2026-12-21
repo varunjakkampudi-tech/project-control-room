@@ -141,7 +141,7 @@
       "pending": "None now",
       "previous": 99,
       "repo": "https://github.com/varunjakkampudi-tech/training",
-      "status": "Internal 99 · one wording fix, then re-review",
+      "status": "Internal 99 · wording fix live · re-review next",
       "testPack": "test-packs/training-local-test-pack.md",
       "subtitle": "LMS · Course platform",
       "icon": "T",
@@ -157,13 +157,13 @@
         "uiTablet": 99,
         "uiDesktop": 99,
         "features": 99,
-        "evidence": "34 courses live. Foundation-depth batch 3 pushed, develop CI #392 green, main synced, Pages succeeded. Re-review 99% internal: fix the YAML anchors/aliases claim, confirm main CI green, then re-review. DevTools emulation is the device gate."
+        "evidence": "34 courses live. YAML anchors/aliases wording corrected and verified on the live lesson page; main CI green and Pages succeeded. Re-review is the next step. DevTools emulation is the device gate."
       },
       "reviewSession": "https://chatgpt.com/c/6b260b01-91a4-83ee-a83d-57d7472c27c4",
       "reviewScore": null,
       "differentiation": "Teacher-style complete lessons for every topic/subtopic with examples, debugging, projects and interview Q&A.",
       "needsAction": false,
-      "reviewStatus": "Internal 99/100 — not approved yet, one fix required"
+      "reviewStatus": "Internal 99/100 — wording fix live, re-review next"
     },
     {
       "domain": "wildhubgym.in — active, expires 2027-12-20, auto-renew OFF",
@@ -298,7 +298,7 @@
       "reviewStatus": "Daily publishing — no code review gate"
     }
   ],
-  "updated_at_ist": "2026-12-21 12:23 IST",
+  "updated_at_ist": "2026-12-21 12:57 IST",
   "business": [
     {
       "name": "Website Business Leads",
