@@ -31,7 +31,8 @@
       "reviewSession": "https://chatgpt.com/c/6b243f01-a800-83ec-bb91-1b8b549115cf",
       "reviewScore": 80,
       "differentiation": "Zero-knowledge AI chat for non-technical business owners: guided setup, plain language, leads/inbox in one simple flow.",
-      "needsAction": false
+      "needsAction": false,
+      "completed": false
     },
     {
       "domain": "careerscope.tech — active, expires 2027-09-18",
@@ -64,7 +65,8 @@
       "reviewScore": null,
       "differentiation": "End-to-end career companion: plan, resume, interview prep, jobs and skills with privacy-first, no auto-apply.",
       "needsAction": false,
-      "reviewStatus": "Review gate at 92% deployment readiness"
+      "reviewStatus": "Review gate at 92% deployment readiness",
+      "completed": false
     },
     {
       "domain": "Not purchased — buy after all projects done",
@@ -97,7 +99,8 @@
       "reviewScore": 72,
       "differentiation": "Trusted local services for Tanuku: WhatsApp-first requests, first valid acceptance, merchant-set pricing, COD.",
       "needsAction": false,
-      "reviewStatus": "Internal 99/100 · overall 72/100"
+      "reviewStatus": "Internal 99/100 · overall 72/100",
+      "completed": false
     },
     {
       "domain": "lensmate.tech — active, expires 2027-10-20",
@@ -130,7 +133,8 @@
       "reviewScore": null,
       "differentiation": "Private AI spectacles: deliberate capture only, no capture light, mic mute, private audio, owner-controlled memory.",
       "needsAction": true,
-      "reviewStatus": "Re-approval running after deep-link and bottom-nav fixes"
+      "reviewStatus": "Re-approval running after deep-link and bottom-nav fixes",
+      "completed": false
     },
     {
       "domain": "GitHub Pages",
@@ -163,7 +167,8 @@
       "reviewScore": null,
       "differentiation": "Teacher-style complete lessons for every topic/subtopic with examples, debugging, projects and interview Q&A.",
       "needsAction": false,
-      "reviewStatus": "Internal 99/100 — wording fix live, re-review next"
+      "reviewStatus": "Internal 99/100 — wording fix live, re-review next",
+      "completed": false
     },
     {
       "domain": "wildhubgym.in — active, expires 2027-12-20, auto-renew OFF",
@@ -196,7 +201,8 @@
       "reviewScore": 100,
       "differentiation": "Simple premium gym site: clear price, timings, location and one-tap WhatsApp enquiry for local members.",
       "needsAction": false,
-      "budgetSheet": "https://docs.google.com/spreadsheets/d/18Uz0Qm-OnNpG3y6JPiS5qagRn20gNePr-tAavbjsXes/edit"
+      "budgetSheet": "https://docs.google.com/spreadsheets/d/18Uz0Qm-OnNpG3y6JPiS5qagRn20gNePr-tAavbjsXes/edit",
+      "completed": true
     },
     {
       "domain": "valuemela.co.in — leased, active",
@@ -229,7 +235,8 @@
       "reviewScore": null,
       "differentiation": "Honest-price clothing with prepaid-only safety, clear policies and written support.",
       "needsAction": false,
-      "reviewStatus": "Store operations — no code review gate"
+      "reviewStatus": "Store operations — no code review gate",
+      "completed": false
     },
     {
       "domain": "—",
@@ -262,7 +269,8 @@
       "reviewScore": null,
       "differentiation": "Discreet, evidence-based job-search system: 192 shortlisted platforms, tracker and interview roadmap.",
       "needsAction": true,
-      "reviewStatus": "Preparation — no code review gate"
+      "reviewStatus": "Preparation — no code review gate",
+      "completed": false
     },
     {
       "domain": "—",
@@ -295,10 +303,46 @@
       "reviewScore": null,
       "differentiation": "Daily Telugu AI/tech video at 5 PM with captions and thumbnails on YouTube + Instagram.",
       "needsAction": false,
-      "reviewStatus": "Daily publishing — no code review gate"
+      "reviewStatus": "Daily publishing — no code review gate",
+      "completed": false
+    },
+    {
+      "name": "Konic Salon",
+      "subtitle": "Salon website · Client site",
+      "icon": "K",
+      "color": "#be185d",
+      "latest": 99,
+      "previous": 99,
+      "status": "Complete — internal 100% · overall 99%",
+      "domain": "No domain yet — future, like WILDHUB",
+      "domainShort": "GitHub Pages",
+      "live": "https://varunjakkampudi-tech.github.io/konic-salon-system/",
+      "liveLabel": "Live",
+      "repo": "https://github.com/varunjakkampudi-tech/konic-salon-system",
+      "pending": "Salon-owner approval; human screen-reader pass",
+      "needsAction": false,
+      "daily": false,
+      "updated": "Updated today",
+      "testPack": "test-packs/konic-local-test-pack.md",
+      "envTemplate": "env-templates/konic.env.example",
+      "breakdown": {
+        "frontend": 100,
+        "backend": null,
+        "uiMobile": 100,
+        "uiTablet": 100,
+        "uiDesktop": 100,
+        "features": 100,
+        "evidence": "KONIC UNISEX SALOON, Bhimavaram. Version 1.4.13 approved internal 100% / overall 99%; CI and Pages green; production wording clean; verified facts only, no invented prices. External only: salon-owner approval and human screen-reader pass."
+      },
+      "reviewSession": "https://chatgpt.com/c/6b2639e0-3d84-83ee-a6e0-fa21d60a62f1",
+      "reviewScore": 99,
+      "reviewStatus": "Internal 100/100 · overall 99/100 — approved",
+      "differentiation": "Premium charcoal/gold salon site with verified facts and one-tap call/WhatsApp booking for local customers.",
+      "budgetSheet": "https://docs.google.com/spreadsheets/d/18Uz0Qm-OnNpG3y6JPiS5qagRn20gNePr-tAavbjsXes/edit",
+      "completed": true
     }
   ],
-  "updated_at_ist": "2026-12-21 13:41 IST",
+  "updated_at_ist": "2026-12-21 13:58 IST",
   "business": [
     {
       "name": "Website Business Leads",
@@ -319,18 +363,6 @@
       "detail2": "Profile links and status are added here as each profile completes and is verified. Platform exams are completed by the owner.",
       "pending": "Business number, profile photo, date of birth, updated resume",
       "downloadNote": "Profile pack prepared in Website Business Leads workspace."
-    },
-    {
-      "name": "Konic Salon",
-      "icon": "✂",
-      "color": "#be185d",
-      "status": "Complete — internal 100% · overall 99%",
-      "detail": "KONIC UNISEX SALOON, Bhimavaram. Live site, verified facts only, no invented prices. Personal project; domain in future.",
-      "detail2": "Version 1.4.13 approved at internal 100% / overall 99%; CI and Pages green; production wording clean.",
-      "pending": "Salon-owner approval; human screen-reader pass",
-      "downloadNote": "",
-      "link": "https://varunjakkampudi-tech.github.io/konic-salon-system/",
-      "linkLabel": "Open Konic Salon"
     },
     {
       "name": "Rules & Gates",

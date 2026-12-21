@@ -14,7 +14,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="robots" content="noindex,nofollow">
 <link rel="canonical" href="https://varunjakkampudi-tech.github.io/project-control-room/">
-<link rel="stylesheet" href="assets/styles.css?v=3.6.4">
+<link rel="stylesheet" href="assets/styles.css?v=3.7.0">
 </head>
 <body>
 <div class="shell">
@@ -62,7 +62,7 @@
       <div class="stat overall-stat">
         <span class="stat-label">Overall progress</span>
         <div class="overall-line"><strong id="overall-value">—</strong><div class="bar big" role="progressbar" aria-label="Overall progress" aria-valuemin="0" aria-valuemax="100" id="overall-bar-wrap"><span id="overall-bar"></span><b id="overall-bar-label"></b></div></div>
-        <small id="overall-note">across 9 projects</small>
+        <small id="overall-note">across 10 projects</small>
       </div>
       <div class="stat"><span class="stat-label">Active projects</span><strong id="active-count">—</strong><small id="active-note">—</small></div>
       <div class="stat"><span class="stat-label">Live links</span><strong id="deployed-count">—</strong><small><i class="dot green"></i><span id="deployed-note">live links listed</span></small></div>
@@ -75,6 +75,7 @@
         <button class="filter active" aria-pressed="true" data-filter="all" type="button" id="filter-all">All</button>
         <button class="filter" aria-pressed="false" data-filter="progress" type="button">In progress</button>
         <button class="filter" aria-pressed="false" data-filter="near" type="button">Near launch</button>
+        <button class="filter" aria-pressed="false" data-filter="completed" type="button" id="filter-completed">Completed</button>
         <button class="filter" aria-pressed="false" data-filter="daily" type="button">Daily</button>
         <button class="filter" aria-pressed="false" data-filter="action" type="button">Needs action</button>
       </div>
@@ -89,14 +90,14 @@
       <div class="business-grid" id="business-grid"></div>
     </section>
     <footer class="footer" id="activity">
-      <span id="footer-note">Data updated — · 9 projects checked</span>
-      <span>● Control Room v3.6.4</span>
+      <span id="footer-note">Data updated — · 10 projects checked</span>
+      <span>● Control Room v3.7.0</span>
     </footer>
   </main>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 <div class="detail-overlay" id="detail-overlay" hidden><div class="detail-panel" role="dialog" aria-modal="true" aria-labelledby="detail-title"><button class="detail-close" id="detail-close" type="button" aria-label="Close details">×</button><div id="detail-content"></div></div></div>
 <nav class="bottom-nav" aria-label="Mobile"><a class="active" aria-current="true" href="#projects" data-mnav="projects"><span><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></span>Projects</a><a href="#activity" data-mnav="activity"><span><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg></span>Activity</a><a href="#reports" data-mnav="reports"><span><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20V10M12 20V4M19 20v-7"/></svg></span>Sort</a><a href="#business" data-mnav="more"><span><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6zM15 3v4h4"/></svg></span>Business</a></nav>
-<script src="assets/app.js?v=3.6.4"></script>
+<script src="assets/app.js?v=3.7.0"></script>
 </body>
 </html>

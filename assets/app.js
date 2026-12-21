@@ -27,6 +27,7 @@ const list=allProjects.filter(p=>{
 if(q&&!(p.name+" "+p.subtitle+" "+p.pending+" "+p.status+" "+p.domain+" "+(p.repo||"")+" "+(p.live||"")).toLowerCase().includes(q))return false;
 if(activeFilter==="progress")return typeof p.latest==="number"&&p.latest<90;
 if(activeFilter==="near")return typeof p.latest==="number"&&p.latest>=90;
+if(activeFilter==="completed")return !!p.completed;
 if(activeFilter==="daily")return !!p.daily;
 if(activeFilter==="live")return !!p.live;
 if(activeFilter==="action")return !!p.needsAction;
@@ -34,7 +35,7 @@ return true;});
 if(window.__sortByProgress)list.sort((a,b)=>(b.latest??-1)-(a.latest??-1));document.getElementById("project-grid").innerHTML=list.length?list.map(card).join(""):'<p class="empty">No projects match.</p>';}
 document.getElementById("search").addEventListener("input",render);
 document.querySelectorAll(".filter").forEach(b=>b.addEventListener("click",()=>{clearNav();document.querySelectorAll(".filter").forEach(x=>{x.classList.remove("active");x.setAttribute("aria-pressed","false");});b.classList.add("active");b.setAttribute("aria-pressed","true");activeFilter=b.dataset.filter;render();}));
-fetch("data/projects.json?v=3.6.4",{cache:"no-cache"}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json();}).then(data=>{
+fetch("data/projects.json?v=3.7.0",{cache:"no-cache"}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json();}).then(data=>{
 allProjects=data.projects;document.getElementById("last-updated").textContent=data.updated_at_ist||"—";
 document.getElementById("updated-at").textContent=data.updated_at_ist;
 document.getElementById("footer-note").textContent=`Data updated ${data.updated_at_ist} · ${data.projects.length} projects checked`;
@@ -53,6 +54,7 @@ document.getElementById("active-note").textContent=`${scored.length} scored · $
 document.getElementById("project-total").textContent=data.projects.length;
 document.getElementById("nav-count").textContent=data.projects.length;
 document.getElementById("filter-all").textContent=`All (${data.projects.length})`;
+ const fc=document.getElementById("filter-completed");if(fc)fc.textContent=`Completed (${data.projects.filter(p=>p.completed).length})`;
 renderBusiness(data.business||[]);render();syncFromHash(true);const dq=new URLSearchParams(location.search).get("project");if(dq)openDetail(dq);document.getElementById("project-grid").addEventListener("click",e=>{const row=e.target.closest(".compact-row");if(row){const open=row.parentElement.classList.toggle("open");row.setAttribute("aria-expanded",open?"true":"false");};});}).catch(()=>{document.getElementById("load-error").hidden=false;});
 
 function pct(v){return typeof v==="number"?v+"%":"—";}
