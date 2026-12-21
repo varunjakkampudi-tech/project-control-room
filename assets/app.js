@@ -34,7 +34,7 @@ return true;});
 if(window.__sortByProgress)list.sort((a,b)=>(b.latest??-1)-(a.latest??-1));document.getElementById("project-grid").innerHTML=list.length?list.map(card).join(""):'<p class="empty">No projects match.</p>';}
 document.getElementById("search").addEventListener("input",render);
 document.querySelectorAll(".filter").forEach(b=>b.addEventListener("click",()=>{clearNav();document.querySelectorAll(".filter").forEach(x=>{x.classList.remove("active");x.setAttribute("aria-pressed","false");});b.classList.add("active");b.setAttribute("aria-pressed","true");activeFilter=b.dataset.filter;render();}));
-fetch("data/projects.json").then(r=>{if(!r.ok)throw new Error(r.status);return r.json();}).then(data=>{
+fetch("data/projects.json?v=3.6.4",{cache:"no-cache"}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json();}).then(data=>{
 allProjects=data.projects;document.getElementById("last-updated").textContent=data.updated_at_ist||"—";
 document.getElementById("updated-at").textContent=data.updated_at_ist;
 document.getElementById("footer-note").textContent=`Data updated ${data.updated_at_ist} · ${data.projects.length} projects checked`;

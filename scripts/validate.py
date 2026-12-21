@@ -74,4 +74,5 @@ if errors:
     print("FAIL")
     for e in errors: print(" -", e)
     sys.exit(1)
+assert f"data/projects.json?v={pkg['version']}" in (ROOT/"assets/app.js").read_text(), "data cache-bust version parity"
 print(f"PASS: {len(projects)} projects, links OK, env templates blank, no secret patterns")
