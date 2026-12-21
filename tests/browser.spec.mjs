@@ -27,10 +27,10 @@ for(const w of [1440,834,768,430,390,360,320]){
  const page=await browser.newPage({viewport:{width:w,height:900}});
  const errors=[]; page.on('pageerror',e=>errors.push(String(e))); page.on('console',m=>{if(m.type()==='error')errors.push(m.text())});
  await page.goto(base,{waitUntil:'networkidle'});
- if(await page.locator('.project').count()!==9)fail(w+' cards');
+ if(await page.locator('.project').count()!==data.projects.length)fail(w+' cards');
  if(await page.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth+1))fail(w+' overflow');
  // derived summary labels
- const active=await page.locator('#active-count').textContent(); if(active!=='9')fail(w+' active count '+active);
+ const active=await page.locator('#active-count').textContent(); if(active!==String(data.projects.length))fail(w+' active count '+active);
  const note=await page.locator('#active-note').textContent(); if(note!==`${scored} scored · ${data.projects.filter(p=>p.daily).length} daily`)fail(w+' active note '+note);
  const pending=await page.locator('#pending-count').textContent(); if(pending!==String(needs))fail(w+' pending '+pending);
  expectNav(await navState(page),'overview','projects',w+' initial');
@@ -40,7 +40,7 @@ for(const w of [1440,834,768,430,390,360,320]){
  if(await page.locator('[data-filter="action"]').getAttribute('aria-pressed')!=='true')fail(w+' filter aria-pressed');
  expectNav(await navState(page),null,null,w+' filter clear');
  await page.locator('[data-filter="all"]').click();
- if(await page.locator('.project').count()!==9)fail(w+' all count');
+ if(await page.locator('.project').count()!==data.projects.length)fail(w+' all count');
  // notifications -> activity on both navs (button hidden on mobile: dispatch click)
  await page.evaluate(()=>document.getElementById('notify-btn').click());
  expectNav(await navState(page),'activity','activity',w+' notifications');
@@ -108,6 +108,7 @@ for(const w of [1440,390]){
   progress:data.projects.filter(p=>typeof p.latest==='number'&&p.latest<90).length,
   near:data.projects.filter(p=>typeof p.latest==='number'&&p.latest>=90).length,
   daily:data.projects.filter(p=>p.daily).length,
+  completed:data.projects.filter(p=>p.completed).length,
   action:needs};
  await page.goto(base+'#top',{waitUntil:'networkidle'});
  for(const [f,n] of Object.entries(counts)){
@@ -156,7 +157,7 @@ for(const w of [1440,390]){
  expectNav(await navState(mp),'projects','reports','mobile reports');
  await mp.locator('[data-mnav="projects"]').click(); await mp.waitForTimeout(500);
  expectNav(await navState(mp),'projects','projects','mobile projects');
- if(await mp.locator('.project').count()!==9)fail('mobile projects count');
+ if(await mp.locator('.project').count()!==data.projects.length)fail('mobile projects count');
  console.log('PASS mobile nav sequences'); await mp.close();
 }
 await browser.close(); server.close(); console.log('PASS browser-driven responsive tests');

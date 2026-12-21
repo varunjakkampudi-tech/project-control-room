@@ -22,6 +22,21 @@ env-templates/*    ──► download buttons (key names only)
 4. `python3 scripts/validate.py` must pass.
 5. Commit on `develop`, promote to `main` when green, verify the live page.
 
+## Adding a new project
+
+1. Add one object to `projects` in `data/projects.json` (copy an existing
+   project and change every field: name, subtitle, latest/previous, status,
+   domain, live, repo, pending, needsAction, breakdown with evidence,
+   reviewSession/reviewScore, differentiation).
+2. Add `test-packs/<name>-local-test-pack.md` and
+   `env-templates/<name>.env.example` (key names only, blank values) and
+   point `testPack` / `envTemplate` at them.
+3. Bump the version in `package.json`, the footer and the cache-bust
+   query strings together; set `updated_at_ist` to now (IST).
+4. `python3 scripts/validate.py` and `npm run test:browser` must pass —
+   counts, filters and summaries derive from the data automatically.
+5. Commit on `develop`, promote to `main` when green, verify live.
+
 ## Rules
 
 - Only `main` (production) and `develop` branches.

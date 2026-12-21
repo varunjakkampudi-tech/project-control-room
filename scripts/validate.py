@@ -8,8 +8,8 @@ errors = []
 
 data = json.loads((ROOT / "data/projects.json").read_text())
 projects = data.get("projects", [])
-if len(projects) != 9:
-    errors.append(f"expected 9 projects, got {len(projects)}")
+if not projects:
+    errors.append("no projects")
 if not data.get("updated_at_ist"):
     errors.append("updated_at_ist missing")
 
@@ -46,9 +46,9 @@ for f in ROOT.rglob("*"):
 html=(ROOT/"index.html").read_text(); js=(ROOT/"assets/app.js").read_text()
 assert all("needsAction" in p for p in projects), "needsAction missing"
 scored=sum(1 for p in projects if isinstance(p.get("latest"),(int,float)))
-assert scored==8, "scored count"
+assert scored>=1, "scored count"
 # Derived-label guard: summary counts must not be hard-coded in markup.
-assert "8 scored" not in html, "static scored submetric in index.html"
+assert f"{scored} scored" not in html, "static scored submetric in index.html"
 for token in ("active-count","active-note","filter-all","nav-count"):
     assert token in html, f"derived label target missing: {token}"
 for token in ("syncNav","hashchange","clearNav"):
