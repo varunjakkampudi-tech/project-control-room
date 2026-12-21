@@ -45,7 +45,7 @@ document.getElementById("overall-value").textContent=avg+"%";
 document.getElementById("overall-bar").style.width=avg+"%";
 document.getElementById("overall-bar-label").textContent=avg+"%";
 document.getElementById("overall-bar-wrap").setAttribute("aria-valuenow",avg);
-document.getElementById("overall-note").innerHTML=`across ${scored.length} scored projects (of ${data.projects.length}) &nbsp;<span class="change">${avg>=prevAvg?"▲":"▼"} ${Math.abs(avg-prevAvg).toFixed(1)}% vs previous</span>`;
+document.getElementById("overall-note").innerHTML=`average across ${scored.length} scored projects (of ${data.projects.length}) &nbsp;<span class="change">${avg>=prevAvg?"▲":"▼"} ${Math.abs(avg-prevAvg).toFixed(1)}% vs previous</span>`;
 document.getElementById("deployed-count").textContent=data.projects.filter(p=>p.live).length;
 document.getElementById("pending-count").textContent=data.projects.filter(p=>p.needsAction).length;
 document.getElementById("active-count").textContent=data.projects.length;
@@ -131,7 +131,7 @@ function applySort(){const g=document.getElementById("project-grid");const cards
 document.getElementById("sort-btn")?.addEventListener("click",e=>{sortByProgress=!sortByProgress;window.__sortByProgress=sortByProgress;e.currentTarget.textContent=(sortByProgress?"Sorted by progress":"Project order")+" ⇅";applySort();toast(sortByProgress?"Sorted by latest progress":"Project order restored");});
 document.getElementById("grid-btn")?.addEventListener("click",()=>{document.getElementById("project-grid").classList.remove("list-view");document.getElementById("grid-btn").classList.add("active");document.getElementById("grid-btn").setAttribute("aria-pressed","true");document.getElementById("list-btn").classList.remove("active");document.getElementById("list-btn").setAttribute("aria-pressed","false");});
 document.getElementById("list-btn")?.addEventListener("click",()=>{document.getElementById("project-grid").classList.add("list-view");document.getElementById("list-btn").classList.add("active");document.getElementById("list-btn").setAttribute("aria-pressed","true");document.getElementById("grid-btn").classList.remove("active");document.getElementById("grid-btn").setAttribute("aria-pressed","false");});
-document.getElementById("notify-btn")?.addEventListener("click",()=>{const n=allProjects.filter(p=>p.needsAction).length;toast(n+" projects need your input — filtered below");syncNav("activity","activity");setFilter("action");document.getElementById("projects").scrollIntoView({behavior:"smooth"});});
+document.getElementById("notify-btn")?.addEventListener("click",()=>{const n=allProjects.filter(p=>p.needsAction).length;toast(n+" projects need your input — filtered below");syncNav("activity","activity");setFilter("action");history.pushState(null,"","#activity");document.getElementById("projects").scrollIntoView({behavior:"smooth"});});
 document.querySelectorAll("[data-nav]").forEach(a=>a.addEventListener("click",e=>{
  const act=a.dataset.nav;syncNav(act,NAV_MAP[act]);
  if(act==="tasks"||act==="activity"){setFilter("action");}

@@ -31,7 +31,7 @@ for(const w of [1440,834,768,430,390,360,320]){
  if(await page.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth+1))fail(w+' overflow');
  // derived summary labels
  const active=await page.locator('#active-count').textContent(); if(active!=='9')fail(w+' active count '+active);
- const note=await page.locator('#active-note').textContent(); if(note!==`${scored} scored · 1 daily`)fail(w+' active note '+note);
+ const note=await page.locator('#active-note').textContent(); if(note!==`${scored} scored · ${data.projects.filter(p=>p.daily).length} daily`)fail(w+' active note '+note);
  const pending=await page.locator('#pending-count').textContent(); if(pending!==String(needs))fail(w+' pending '+pending);
  expectNav(await navState(page),'overview','projects',w+' initial');
  // manual filter clears both navs, aria-pressed syncs
@@ -44,6 +44,7 @@ for(const w of [1440,834,768,430,390,360,320]){
  // notifications -> activity on both navs (button hidden on mobile: dispatch click)
  await page.evaluate(()=>document.getElementById('notify-btn').click());
  expectNav(await navState(page),'activity','activity',w+' notifications');
+ if(!page.url().endsWith('#activity'))fail(w+' notifications hash '+page.url());
  if(await page.locator('.project').count()!==needs)fail(w+' notifications filter');
  if(w<=620)await page.locator('.compact-row').first().click();
  // summary + first card action reachable, no child overflow

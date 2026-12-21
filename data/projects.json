@@ -190,7 +190,7 @@
         "uiTablet": 100,
         "uiDesktop": 100,
         "features": 100,
-        "evidence": "Live wildhubgym.in; CI, Lighthouse, visual and deploy green; Search Console verified, sitemap success, indexing requested, homepage not yet indexed. Client does not want the website now — personal/portfolio project."
+        "evidence": "Live wildhubgym.in; CI, Lighthouse, visual and deploy green; Search Console verified, sitemap success, indexing requested, homepage not yet indexed. Previous 99% was the prior checkpoint; current deployment readiness and review score are both 100. Client does not want the website now — personal/portfolio project."
       },
       "reviewSession": "https://chatgpt.com/c/6b260bb5-0e64-83ec-a0e7-3e1451d972f1",
       "reviewScore": 100,
@@ -298,7 +298,7 @@
       "reviewStatus": "Daily publishing — no code review gate"
     }
   ],
-  "updated_at_ist": "2026-12-21 12:57 IST",
+  "updated_at_ist": "2026-12-21 13:14 IST",
   "business": [
     {
       "name": "Website Business Leads",
