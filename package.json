@@ -1,7 +1,7 @@
 {
   "name": "project-control-room",
   "private": true,
-  "version": "3.6.3",
+  "version": "3.6.4",
   "scripts": {
     "test:browser": "node tests/browser.spec.mjs"
   },
