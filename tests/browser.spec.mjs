@@ -1,26 +1,102 @@
-// Real browser-driven checks using Playwright when available in CI.
+// Real browser-driven checks (Playwright, Chromium) at every required width.
 import { chromium } from 'playwright';
 import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path';
-const root=process.cwd(); const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json','.md':'text/markdown'};
-const server=http.createServer((req,res)=>{let f=path.join(root,decodeURIComponent(req.url.split('?')[0]==='/'?'/index.html':req.url.split('?')[0]));fs.readFile(f,(e,d)=>{if(e){res.writeHead(404);res.end()}else{res.writeHead(200,{'content-type':types[path.extname(f)]||'text/plain'});res.end(d)}})});
+const root=process.cwd();
+const data=JSON.parse(fs.readFileSync('data/projects.json','utf8'));
+const needs=data.projects.filter(p=>p.needsAction).length;
+const scored=data.projects.filter(p=>typeof p.latest==='number').length;
+const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json','.md':'text/markdown','.png':'image/png'};
+const server=http.createServer((req,res)=>{const clean=decodeURIComponent(req.url.split('?')[0]==='/'?'/index.html':req.url.split('?')[0]);
+ const f=path.join(root,clean); if(!f.startsWith(root)){res.writeHead(403);res.end();return;}
+ fs.readFile(f,(e,d)=>{if(e){res.writeHead(404);res.end()}else{res.writeHead(200,{'content-type':types[path.extname(f)]||'text/plain'});res.end(d)}})});
 await new Promise(r=>server.listen(0,r)); const port=server.address().port;
+const base=`http://127.0.0.1:${port}/`;
 const browser=await chromium.launch();
+const fail=m=>{throw new Error(m)};
+async function navState(page){return page.evaluate(()=>({
+ desktop:[...document.querySelectorAll('[data-nav].active')].map(x=>x.dataset.nav),
+ desktopCurrent:[...document.querySelectorAll('[data-nav][aria-current]')].map(x=>x.dataset.nav),
+ mobile:[...document.querySelectorAll('[data-mnav].active')].map(x=>x.dataset.mnav),
+ mobileCurrent:[...document.querySelectorAll('[data-mnav][aria-current]')].map(x=>x.dataset.mnav)}));}
+function expectNav(s,d,m,label){
+ if(JSON.stringify(s.desktop)!==JSON.stringify(d?[d]:[]))fail(`${label} desktop active ${s.desktop} != ${d}`);
+ if(JSON.stringify(s.desktopCurrent)!==JSON.stringify(d?[d]:[]))fail(`${label} desktop aria-current ${s.desktopCurrent} != ${d}`);
+ if(JSON.stringify(s.mobile)!==JSON.stringify(m?[m]:[]))fail(`${label} mobile active ${s.mobile} != ${m}`);
+ if(JSON.stringify(s.mobileCurrent)!==JSON.stringify(m?[m]:[]))fail(`${label} mobile aria-current ${s.mobileCurrent} != ${m}`);}
 for(const w of [1440,834,768,430,390,360,320]){
  const page=await browser.newPage({viewport:{width:w,height:900}});
- await page.goto(`http://127.0.0.1:${port}/`,{waitUntil:'networkidle'});
- const cards=await page.locator('.project').count(); if(cards!==9)throw new Error(w+' cards '+cards);
- const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth+1);
- if(overflow)throw new Error(w+' overflow');
+ const errors=[]; page.on('pageerror',e=>errors.push(String(e))); page.on('console',m=>{if(m.type()==='error')errors.push(m.text())});
+ await page.goto(base,{waitUntil:'networkidle'});
+ if(await page.locator('.project').count()!==9)fail(w+' cards');
+ if(await page.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth+1))fail(w+' overflow');
+ // derived summary labels
+ const active=await page.locator('#active-count').textContent(); if(active!=='9')fail(w+' active count '+active);
+ const note=await page.locator('#active-note').textContent(); if(note!==`${scored} scored · 1 daily`)fail(w+' active note '+note);
+ const pending=await page.locator('#pending-count').textContent(); if(pending!==String(needs))fail(w+' pending '+pending);
+ expectNav(await navState(page),'overview','projects',w+' initial');
+ // manual filter clears both navs, aria-pressed syncs
  await page.locator('[data-filter="action"]').click();
- const n=await page.locator('.project').count(); if(n!==7)throw new Error(w+' needs action '+n);
- console.log('PASS width',w);
- await page.close();
+ if(await page.locator('.project').count()!==needs)fail(w+' needs action count');
+ if(await page.locator('[data-filter="action"]').getAttribute('aria-pressed')!=='true')fail(w+' filter aria-pressed');
+ expectNav(await navState(page),null,null,w+' filter clear');
+ await page.locator('[data-filter="all"]').click();
+ if(await page.locator('.project').count()!==9)fail(w+' all count');
+ // notifications -> activity on both navs (button hidden on mobile: dispatch click)
+ await page.evaluate(()=>document.getElementById('notify-btn').click());
+ expectNav(await navState(page),'activity','activity',w+' notifications');
+ if(await page.locator('.project').count()!==needs)fail(w+' notifications filter');
+ if(w<=620)await page.locator('.compact-row').first().click();
+ // summary + first card action reachable, no child overflow
+ const vis=await page.evaluate(()=>{const s=document.querySelector('.stats').getBoundingClientRect();
+   const b=document.querySelector('[data-detail]'); const r=b.getBoundingClientRect();
+   return {stats:s.width>0&&s.height>0,btn:r.width>0&&r.height>=32,btnInCard:r.left>=b.closest('.project').getBoundingClientRect().left-1&&r.right<=b.closest('.project').getBoundingClientRect().right+1};});
+ if(!vis.stats||!vis.btn||!vis.btnInCard)fail(w+' summary/action visibility '+JSON.stringify(vis));
+ if(w<=620){
+   const clearance=await page.evaluate(()=>{const nav=document.querySelector('.bottom-nav').getBoundingClientRect();
+     const pad=parseFloat(getComputedStyle(document.querySelector('.main')).paddingBottom);
+     return {navH:nav.height,pad,bottom:Math.abs(nav.bottom-innerHeight)};});
+   if(clearance.bottom>2||clearance.pad<clearance.navH)fail(w+' bottom-nav clearance '+JSON.stringify(clearance));
+   // compact disclosure keyboard: focus row, Enter opens, aria-expanded syncs
+   await page.goto(base,{waitUntil:'networkidle'});
+   const row=page.locator('.compact-row').first(); await row.focus(); await page.keyboard.press('Enter');
+   if(await row.getAttribute('aria-expanded')!=='true')fail(w+' disclosure keyboard');
+   await page.keyboard.press('Enter');
+   if(await row.getAttribute('aria-expanded')!=='false')fail(w+' disclosure keyboard close');
+   // mobile nav click syncs desktop too
+   await page.locator('[data-mnav="more"]').click(); await page.waitForTimeout(700);
+   expectNav(await navState(page),'documents','more',w+' mobile more');
+ }
+ if(errors.length)fail(w+' console/page errors: '+errors.join(' | '));
+ console.log('PASS width',w); await page.close();
 }
-const page=await browser.newPage({viewport:{width:1440,height:900}});
-await page.goto(`http://127.0.0.1:${port}/#business`,{waitUntil:'networkidle'}); await page.waitForTimeout(2000);
-const hashY=await page.evaluate(()=>scrollY); if(hashY<100)throw new Error('hash business scroll '+hashY);
-await page.goto(`http://127.0.0.1:${port}/`,{waitUntil:'networkidle'});
-await page.locator('[data-detail]').first().click(); await page.keyboard.press('Escape');
-console.log('PASS hash and dialog');
+// Deep links + hashchange/back-forward + dialog focus, desktop and mobile
+for(const w of [1440,390]){
+ const page=await browser.newPage({viewport:{width:w,height:900}});
+ await page.goto(base+'#business',{waitUntil:'networkidle'}); await page.waitForTimeout(600);
+ expectNav(await navState(page),'documents','more',w+' #business');
+ const head=await page.evaluate(()=>{const r=document.querySelector('.business-head h2').getBoundingClientRect();
+   return {top:r.top,bottom:r.bottom,vh:innerHeight};});
+ if(head.top<0||head.top>head.vh-40)fail(w+' business heading position '+JSON.stringify(head));
+ await page.goto(base+'#projects',{waitUntil:'networkidle'}); await page.waitForTimeout(600);
+ expectNav(await navState(page),'projects','projects',w+' #projects');
+ await page.goBack(); await page.waitForTimeout(600);
+ expectNav(await navState(page),'documents','more',w+' back to #business');
+ await page.goto(base,{waitUntil:'networkidle'});
+ const btn=page.locator('[data-detail]').first();
+ if(w<=620){await page.locator('.compact-row').first().click();}
+ await btn.click();
+ if(await page.locator('#detail-overlay').isHidden())fail(w+' dialog open');
+ const focused=await page.evaluate(()=>document.activeElement.id);
+ if(focused!=='detail-close')fail(w+' dialog initial focus '+focused);
+ await page.keyboard.press('Escape');
+ if(!(await page.locator('#detail-overlay').isHidden()))fail(w+' dialog escape');
+ const restored=await page.evaluate(()=>document.activeElement.hasAttribute('data-detail'));
+ if(!restored)fail(w+' dialog focus restore');
+ // search + Ctrl+K
+ await page.keyboard.press('Control+k');
+ if(await page.evaluate(()=>document.activeElement.id)!=='search')fail(w+' ctrl+k');
+ await page.locator('#search').fill('oraone');
+ if(await page.locator('.project').count()!==1)fail(w+' search count');
+ console.log('PASS deep-link/dialog/search',w); await page.close();
+}
 await browser.close(); server.close(); console.log('PASS browser-driven responsive tests');
-// extra assertions appended marker

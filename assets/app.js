@@ -18,9 +18,9 @@ const compact=`<button type="button" class="compact-row" aria-expanded="false" a
 return `<article class="card project" data-name="${esc(p.name.toLowerCase().replace(/[^a-z0-9]+/g,"-"))}" data-project="${esc(p.name)}">${compact}<div class="card-detail" role="region" aria-label="${esc(p.name)} details" id="detail-${esc(p.name.toLowerCase().replace(/[^a-z0-9]+/g,"-"))}">
 <div class="project-head"><span class="proj-icon" style="background:${esc(p.color)}">${iconSvg(p.name)}</span><div><h2>${esc(p.name)}${p.daily?'<span class="daily-badge">DAILY</span>':""}</h2><small>${esc(p.subtitle)}</small></div><span class="updated">${esc(p.updated)}</span></div>
 ${score}
-<div class="meta">${metaLink("◉ GitHub",p.repo,p.repo?"main · synced":"—",p.repo?"green":"gray")}${metaLink("○ Live",p.live,p.liveLabel,p.live?"green":"amber")}${metaLink("↗ Domain",null,p.domainShort,"gray")}</div>
-<div class="pending-strip${nonePending?" none":""}">${nonePending?"✓ <b>Nothing pending</b>":`♙ Pending from owner: <b>${esc(p.pending)}</b>`}</div>
-<div class="card-actions"><button class="btn detail-btn" type="button" data-detail="${esc(p.name)}">Details</button><a class="btn" href="${esc(p.testPack)}" download>⇩ Download test pack</a><a class="btn" href="${esc(p.envTemplate)}" download>&lt;/&gt; Env template</a></div>
+<div class="meta">${metaLink("GitHub",p.repo,p.repo?"main · synced":"—",p.repo?"green":"gray")}${metaLink("Live",p.live,p.liveLabel,p.live?"green":"amber")}${metaLink("Domain",null,p.domainShort,"gray")}</div>
+<div class="pending-strip${nonePending?" none":""}">${nonePending?"<b>Nothing pending</b>":`Pending from owner: <b>${esc(p.pending)}</b>`}</div>
+<div class="card-actions"><button class="btn detail-btn" type="button" data-detail="${esc(p.name)}">Details</button><a class="btn" href="${esc(p.testPack)}" download>Download test pack</a><a class="btn" href="${esc(p.envTemplate)}" download>Env template</a></div>
 </div></article>`;}
 function render(){const q=document.getElementById("search").value.trim().toLowerCase();
 const list=allProjects.filter(p=>{
@@ -33,11 +33,11 @@ if(activeFilter==="action")return !!p.needsAction;
 return true;});
 if(window.__sortByProgress)list.sort((a,b)=>(b.latest??-1)-(a.latest??-1));document.getElementById("project-grid").innerHTML=list.length?list.map(card).join(""):'<p class="empty">No projects match.</p>';}
 document.getElementById("search").addEventListener("input",render);
-document.querySelectorAll(".filter").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll("[data-nav],[data-mnav]").forEach(x=>{x.classList.remove("active");x.removeAttribute("aria-current");});document.querySelectorAll(".filter").forEach(x=>{x.classList.remove("active");x.setAttribute("aria-pressed","false");});b.classList.add("active");b.setAttribute("aria-pressed","true");activeFilter=b.dataset.filter;render();}));
+document.querySelectorAll(".filter").forEach(b=>b.addEventListener("click",()=>{clearNav();document.querySelectorAll(".filter").forEach(x=>{x.classList.remove("active");x.setAttribute("aria-pressed","false");});b.classList.add("active");b.setAttribute("aria-pressed","true");activeFilter=b.dataset.filter;render();}));
 fetch("data/projects.json").then(r=>{if(!r.ok)throw new Error(r.status);return r.json();}).then(data=>{
 allProjects=data.projects;document.getElementById("last-updated").textContent=data.updated_at_ist||"—";
 document.getElementById("updated-at").textContent=data.updated_at_ist;
-document.getElementById("footer-note").textContent=`Data updated ${data.updated_at_ist} · 9 projects checked`;
+document.getElementById("footer-note").textContent=`Data updated ${data.updated_at_ist} · ${data.projects.length} projects checked`;
 const scored=data.projects.filter(p=>typeof p.latest==="number");
 const avg=Math.round(scored.reduce((s,p)=>s+p.latest,0)/scored.length*10)/10;
 const prevAvg=Math.round(scored.reduce((s,p)=>s+p.previous,0)/scored.length*10)/10;
@@ -45,10 +45,15 @@ document.getElementById("overall-value").textContent=avg+"%";
 document.getElementById("overall-bar").style.width=avg+"%";
 document.getElementById("overall-bar-label").textContent=avg+"%";
 document.getElementById("overall-bar-wrap").setAttribute("aria-valuenow",avg);
-document.getElementById("overall-note").innerHTML=`across 8 scored projects (of 9) &nbsp;<span class="change">${avg>=prevAvg?"▲":"▼"} ${Math.abs(avg-prevAvg).toFixed(1)}% vs previous</span>`;
+document.getElementById("overall-note").innerHTML=`across ${scored.length} scored projects (of ${data.projects.length}) &nbsp;<span class="change">${avg>=prevAvg?"▲":"▼"} ${Math.abs(avg-prevAvg).toFixed(1)}% vs previous</span>`;
 document.getElementById("deployed-count").textContent=data.projects.filter(p=>p.live).length;
 document.getElementById("pending-count").textContent=data.projects.filter(p=>p.needsAction).length;
-renderBusiness(data.business||[]);render();const dq=new URLSearchParams(location.search).get("project");if(dq)openDetail(dq);document.getElementById("project-grid").addEventListener("click",e=>{const row=e.target.closest(".compact-row");if(row){const open=row.parentElement.classList.toggle("open");row.setAttribute("aria-expanded",open?"true":"false");};});}).catch(()=>{document.getElementById("load-error").hidden=false;});
+document.getElementById("active-count").textContent=data.projects.length;
+document.getElementById("active-note").textContent=`${scored.length} scored · ${data.projects.filter(p=>p.daily).length} daily`;
+document.getElementById("project-total").textContent=data.projects.length;
+document.getElementById("nav-count").textContent=data.projects.length;
+document.getElementById("filter-all").textContent=`All (${data.projects.length})`;
+renderBusiness(data.business||[]);render();syncFromHash(true);const dq=new URLSearchParams(location.search).get("project");if(dq)openDetail(dq);document.getElementById("project-grid").addEventListener("click",e=>{const row=e.target.closest(".compact-row");if(row){const open=row.parentElement.classList.toggle("open");row.setAttribute("aria-expanded",open?"true":"false");};});}).catch(()=>{document.getElementById("load-error").hidden=false;});
 
 function pct(v){return typeof v==="number"?v+"%":"—";}
 function breakdownRow(label,v){return `<div class="bd-row"><span>${label}</span><div class="bar"><span style="width:${typeof v==="number"?v:0}%"></span></div><strong>${pct(v)}</strong></div>`;}
@@ -75,7 +80,7 @@ ${breakdownRow("Features",b.features)}
 <div><small>Pending from owner</small><span>${esc(p.pending)}</span></div>
 </div>
 <h3>Evidence</h3><p class="evidence">${esc(b.evidence||"")}</p>
-<div class="card-actions"><a class="btn" href="${esc(p.testPack)}" download>⇩ Download test pack</a><a class="btn" href="${esc(p.envTemplate)}" download>&lt;/&gt; Env template</a></div>`;
+<div class="card-actions"><a class="btn" href="${esc(p.testPack)}" download>Download test pack</a><a class="btn" href="${esc(p.envTemplate)}" download>Env template</a></div>`;
 const o=document.getElementById("detail-overlay");o.hidden=false;document.body.style.overflow="hidden";document.getElementById("detail-close").focus();}
 function closeDetail(){document.getElementById("detail-overlay").hidden=true;document.body.style.overflow="";if(lastFocused&&lastFocused.focus)lastFocused.focus();lastFocused=null;}
 document.getElementById("detail-close").addEventListener("click",closeDetail);
@@ -93,7 +98,24 @@ document.getElementById("project-grid").addEventListener("keydown",e=>{
 /* Real actions — no dummy controls */
 let sortByProgress=false;
 function toast(msg){const t=document.getElementById("toast");t.textContent=msg;t.hidden=false;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(()=>{t.classList.remove("show");setTimeout(()=>t.hidden=true,300);},2600);}
-function setFilter(f){document.querySelectorAll("[data-nav],[data-mnav]").forEach(x=>{x.classList.remove("active");x.removeAttribute("aria-current");});activeFilter=f;document.querySelectorAll(".filter").forEach(b=>{const on=b.dataset.filter===f;b.classList.toggle("active",on);b.setAttribute("aria-pressed",on?"true":"false");});render();}
+
+/* One nav-state path: desktop + mobile always agree. */
+const NAV_MAP={overview:"projects",projects:"projects",tasks:"activity",deployments:"projects",domains:"projects",documents:"more",activity:"activity",settings:"more"};
+const MNAV_MAP={projects:"projects",activity:"activity",reports:"projects",more:"documents"};
+function syncNav(desktopKey,mobileKey){
+ document.querySelectorAll("[data-nav]").forEach(x=>{const on=x.dataset.nav===desktopKey;x.classList.toggle("active",on);if(on)x.setAttribute("aria-current","true");else x.removeAttribute("aria-current");});
+ document.querySelectorAll("[data-mnav]").forEach(x=>{const on=x.dataset.mnav===mobileKey;x.classList.toggle("active",on);if(on)x.setAttribute("aria-current","true");else x.removeAttribute("aria-current");});
+}
+function clearNav(){syncNav(null,null);}
+function syncFromHash(scroll=true){
+ const h=location.hash;
+ if(h==="#business"){syncNav("documents","more");if(scroll)document.getElementById("business")?.scrollIntoView({behavior:"instant"});}
+ else if(h==="#projects"){syncNav("projects","projects");if(scroll)document.getElementById("projects")?.scrollIntoView({behavior:"instant"});}
+ else if(h==="#activity"){syncNav("activity","activity");if(scroll)document.getElementById("activity")?.scrollIntoView({behavior:"instant"});}
+ else{syncNav("overview","projects");}
+}
+window.addEventListener("hashchange",()=>syncFromHash(true));
+function setFilter(f){activeFilter=f;document.querySelectorAll(".filter").forEach(b=>{const on=b.dataset.filter===f;b.classList.toggle("active",on);b.setAttribute("aria-pressed",on?"true":"false");});render();}
 function applySort(){const g=document.getElementById("project-grid");const cards=[...g.children];
  if(sortByProgress){cards.sort((a,b)=>{const pa=allProjects.find(p=>p.name===a.dataset.project),pb=allProjects.find(p=>p.name===b.dataset.project);return (pb.latest??-1)-(pa.latest??-1);});}
  else{cards.sort((a,b)=>allProjects.findIndex(p=>p.name===a.dataset.project)-allProjects.findIndex(p=>p.name===b.dataset.project));}
@@ -101,25 +123,21 @@ function applySort(){const g=document.getElementById("project-grid");const cards
 document.getElementById("sort-btn")?.addEventListener("click",e=>{sortByProgress=!sortByProgress;window.__sortByProgress=sortByProgress;e.currentTarget.textContent=(sortByProgress?"Sorted by progress":"Project order")+" ⇅";applySort();toast(sortByProgress?"Sorted by latest progress":"Project order restored");});
 document.getElementById("grid-btn")?.addEventListener("click",()=>{document.getElementById("project-grid").classList.remove("list-view");document.getElementById("grid-btn").classList.add("active");document.getElementById("grid-btn").setAttribute("aria-pressed","true");document.getElementById("list-btn").classList.remove("active");document.getElementById("list-btn").setAttribute("aria-pressed","false");});
 document.getElementById("list-btn")?.addEventListener("click",()=>{document.getElementById("project-grid").classList.add("list-view");document.getElementById("list-btn").classList.add("active");document.getElementById("list-btn").setAttribute("aria-pressed","true");document.getElementById("grid-btn").classList.remove("active");document.getElementById("grid-btn").setAttribute("aria-pressed","false");});
-document.getElementById("notify-btn")?.addEventListener("click",()=>{const n=allProjects.filter(p=>p.needsAction).length;toast(n+" projects need your input — filtered below");setFilter("action");document.getElementById("projects").scrollIntoView({behavior:"smooth"});});
+document.getElementById("notify-btn")?.addEventListener("click",()=>{const n=allProjects.filter(p=>p.needsAction).length;toast(n+" projects need your input — filtered below");syncNav("activity","activity");setFilter("action");document.getElementById("projects").scrollIntoView({behavior:"smooth"});});
 document.querySelectorAll("[data-nav]").forEach(a=>a.addEventListener("click",e=>{
- document.querySelectorAll("[data-nav]").forEach(x=>{x.classList.toggle("active",x===a);if(x===a)x.setAttribute("aria-current","true");else x.removeAttribute("aria-current");});
- const act=a.dataset.nav;
- if(act==="tasks"){setFilter("action");}
+ const act=a.dataset.nav;syncNav(act,NAV_MAP[act]);
+ if(act==="tasks"||act==="activity"){setFilter("action");}
  else if(act==="deployments"){setFilter("near");}
  else if(act==="projects"||act==="overview"){setFilter("all");}
  else if(act==="domains"){setFilter("live");toast("Projects with live links");}
  else if(act==="documents"){document.getElementById("business").scrollIntoView({behavior:"smooth"});}
- else if(act==="activity"){setFilter("action");document.getElementById("projects").scrollIntoView({behavior:"smooth"});}
  else if(act==="settings"){document.getElementById("business").scrollIntoView({behavior:"smooth"});toast("Rules & gates are in Business & operations");}
- a.classList.add("active");a.setAttribute("aria-current","true");
 }));
 document.addEventListener("keydown",e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==="k"){e.preventDefault();document.getElementById("search")?.focus();}});
 
 document.querySelectorAll("[data-mnav]").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();
- document.querySelectorAll("[data-mnav]").forEach(x=>{x.classList.toggle("active",x===a);if(x===a)x.setAttribute("aria-current","true");else x.removeAttribute("aria-current");});
- const act=a.dataset.mnav;
- if(act==="projects")setFilter("all");
+ const act=a.dataset.mnav;syncNav(MNAV_MAP[act],act);
+ if(act==="projects"){setFilter("all");history.replaceState(null,"","#projects");}
  else if(act==="activity"){setFilter("action");toast("Projects needing your input");}
  else if(act==="reports"){if(!sortByProgress)document.getElementById("sort-btn")?.click();toast("Sorted by latest progress");}
  else {history.replaceState(null,"","#business");document.getElementById("business").scrollIntoView({behavior:"smooth"});return;}
@@ -129,8 +147,8 @@ function renderBusiness(items){const g=document.getElementById("business-grid");
 g.innerHTML=items.map(b=>`<article class="card business-card">
 <div class="project-head"><span class="proj-icon" style="background:${esc(b.color)}">${iconSvg(b.name)}</span><div><strong>${esc(b.name)}</strong><small>${esc(b.status)}</small></div></div>
 <p>${esc(b.detail)}</p><p>${esc(b.detail2)}</p>
-<div class="pending-strip">⚠ Pending: <strong>${esc(b.pending)}</strong></div>
-${b.downloadNote?`<small class="biz-note">${esc(b.downloadNote)}</small>`:""}
+<div class="pending-strip">Pending: <strong>${esc(b.pending)}</strong></div>
+${b.link?`<p><a class="btn" href="${esc(b.link)}" target="_blank" rel="noopener">${esc(b.linkLabel||"Open")}</a></p>`:""}${b.downloadNote?`<small class="biz-note">${esc(b.downloadNote)}</small>`:""}
 </article>`).join("");}
 
 document.getElementById("detail-overlay").addEventListener("keydown",e=>{if(e.key!=="Tab")return;const f=[...e.currentTarget.querySelectorAll("a,button")].filter(el=>el.offsetParent!==null);if(!f.length)return;const first=f[0],last=f[f.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}});
@@ -139,5 +157,5 @@ if(!/Mac|iPhone|iPad/.test(navigator.platform))document.querySelector(".search k
 
 document.getElementById("project-grid").addEventListener("click",e=>{const b=e.target.closest("[data-detail]");if(b){lastFocused=b;openDetail(b.dataset.detail);}});
 
-// initial hash
-[300,800,1500].forEach(t=>setTimeout(()=>{if(location.hash==="#projects"){document.querySelectorAll("[data-nav]").forEach(x=>{const on=x.dataset.nav==="projects";x.classList.toggle("active",on);if(on)x.setAttribute("aria-current","true");else x.removeAttribute("aria-current");});}if(location.hash==="#business"){document.getElementById("business")?.scrollIntoView();document.querySelectorAll("[data-nav]").forEach(x=>{const on=x.dataset.nav==="documents";x.classList.toggle("active",on);if(on)x.setAttribute("aria-current","true");else x.removeAttribute("aria-current");});}},t));
+// initial hash state (also re-synced after data load)
+syncFromHash(true);

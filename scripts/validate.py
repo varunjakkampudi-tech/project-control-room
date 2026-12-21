@@ -43,10 +43,25 @@ for f in ROOT.rglob("*"):
             if re.search(pat, text):
                 errors.append(f"possible secret pattern in {f.relative_to(ROOT)}")
 
-assert all("needsAction" in p for p in projects), "needsAction missing"
-assert sum(1 for p in projects if isinstance(p.get("latest"),(int,float)))==8, "scored count"
-# browser checks: controls present, no nested-interactive card role
 html=(ROOT/"index.html").read_text(); js=(ROOT/"assets/app.js").read_text()
+assert all("needsAction" in p for p in projects), "needsAction missing"
+scored=sum(1 for p in projects if isinstance(p.get("latest"),(int,float)))
+assert scored==8, "scored count"
+# Derived-label guard: summary counts must not be hard-coded in markup.
+assert "8 scored" not in html, "static scored submetric in index.html"
+for token in ("active-count","active-note","filter-all","nav-count"):
+    assert token in html, f"derived label target missing: {token}"
+for token in ("syncNav","hashchange","clearNav"):
+    assert token in js, f"nav sync missing: {token}"
+# Version parity: footer version must equal package.json version.
+import json as _json
+pkg=_json.loads((ROOT/"package.json").read_text())
+assert f"Control Room v{pkg['version']}" in html, "footer/package version mismatch"
+# Review link/score honesty: a numeric score needs a session link.
+for p in projects:
+    if isinstance(p.get("reviewScore"),(int,float)) and not p.get("reviewSession"):
+        errors.append(f"{p['name']}: reviewScore without reviewSession")
+# browser checks: controls present, no nested-interactive card role
 for token in ["search","project-grid","detail-overlay","bottom-nav"]:
     if token not in html: errors.append(f"missing control {token}")
 if 'role="button"' in js: errors.append("nested interactive card role")
