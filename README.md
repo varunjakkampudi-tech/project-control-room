@@ -12,7 +12,32 @@ are reverified at every update.
 
 ## Live site
 
-GitHub Pages from the `main` branch (root). The header shows the stored IST last-updated timestamp (Asia/Kolkata) from `data/projects.json`.
+https://varunjakkampudi-tech.github.io/project-control-room/
+
+GitHub Pages from the `main` branch (root). The header shows the stored IST
+last-updated timestamp (Asia/Kolkata) from `data/projects.json` — never a
+live timer. Latest shown per project is overall deployment readiness;
+internal percentages and review scores live in each detail view.
+
+## Architecture
+
+```mermaid
+flowchart LR
+  D[data/projects.json] --> A[assets/app.js]
+  A --> C[Project cards + detail views]
+  A --> B[Business & operations]
+  T[test-packs/*.md] --> C
+  E[env-templates/*.env.example] --> C
+  V[scripts/validate.py + Playwright tests] --> CI[CI on develop and main]
+  CI --> P[GitHub Pages from main]
+```
+
+## Testing
+
+```bash
+python3 scripts/validate.py   # data, links, env templates, secret patterns, derived labels, version parity
+npm run test:browser          # Playwright: 7 widths, nav state, filters, dialog, disclosure, deep links
+```
 
 ## How to update
 
@@ -43,7 +68,8 @@ assets/               Styles and script (last-updated display, rendering)
 data/projects.json    Single source of truth for all project data
 test-packs/           Downloadable local test pack per project
 env-templates/        Key-name-only environment templates
-docs/                 Update guide and architecture
+docs/                 Update guide, checklist and screenshots
+tests/                Browser-driven responsive and behaviour tests
 scripts/validate.py   Data + link + secret-pattern validation
 ```
 
